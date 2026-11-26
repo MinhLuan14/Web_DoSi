@@ -1084,7 +1084,7 @@
       '<b>Thông tin chuyển khoản (demo)</b>' +
       '<div><span>Ngân hàng</span><b>Cửu Thiên Demo Bank</b></div>' +
       '<div><span>Số tài khoản</span><b>0123 4567 890</b></div>' +
-      '<div><span>Chủ tài khoản</span><b>DEMO WEB THOI TRANG</b></div>' +
+      '<div><span>Chủ tài khoản</span><b>Cửu Thiên Shop</b></div>' +
       '<div><span>Số tiền</span><b>' + money(Number(order.total) || 0) + '</b></div>' +
       '<div><span>Nội dung</span><b>' + esc(order.id) + '</b></div>' +
       '<p class="info-note">Đây là tài khoản minh họa. Không chuyển tiền thật. Sau khi bấm xác nhận, đơn sẽ chuyển sang “Chờ xác nhận chuyển khoản” để admin kiểm tra.</p>' +
