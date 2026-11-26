@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta name="description" content="Khu admin up đồ bằng ảnh – AI demo tự đo chiều ngang, chiều dài và điền thông tin món đồ. Bản demo của Cửu Thiên Shop.">
+  <title>Admin up đồ bằng ảnh – tự đo &amp; đăng lên web | Cửu Thiên Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cuu-thien-theme.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 7.2V5.7A2.4 2.4 0 1 1 14.4 3.3"/><path d="M12 7.2 3.2 13.4A1.2 1.2 0 0 0 3.9 15.5h16.2a1.2 1.2 0 0 0 .7-2.1L12 7.2Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 15 12-12 6 6L9 21l-6-6Z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2M4 14l2 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m18.5 15.5.8 2.5 2.5.8-2.5.8-.8 2.5-.8-2.5-2.5-.8 2.5-.8.8-2.5Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-top">
+            <a class="logo" href="index.html">
+        <span class="logo-crest" aria-hidden="true">
+          <svg class="logo-crown" viewBox="0 0 44 28" focusable="false"><path d="M7 21 4 7l9 7L22 3l9 11 9-7-3 14H7Z"/><path d="M8 25h28"/></svg>
+          <span>EST. 2024</span>
+        </span>
+        <span class="logo-name">Cửu Thiên</span>
+        <span class="logo-shop" aria-hidden="true"><i></i><b>SHOP</b><i></i></span>
+      </a>
+      <nav class="top-links">
+        <a href="index.html">Shopping</a>
+        <a href="thong-tin.html#style">Style</a>
+      </nav>
+      <form class="search-form desktop-only" role="search">
+        <input type="search" placeholder="Tìm áo sơ mi, quần, hàng hiệu…" aria-label="Tìm kiếm">
+        <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
+      </form>
+      <div class="header-actions">
+        <a class="up-btn" href="dang-ban.html" aria-label="Khu admin – up đồ bằng ảnh">
+          <svg class="icon"><use href="#i-camera"></use></svg><span>Admin up đồ</span>
+        </a>
+        <button class="icon-btn notify-btn" type="button" data-notify aria-label="Thông báo">
+          <svg class="icon"><use href="#i-bell"></use></svg>
+        </button>
+        <button class="icon-btn" type="button" data-cart-open aria-label="Giỏ hàng">
+          <svg class="icon"><use href="#i-bag"></use></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <a class="account" href="#" data-account>
+          <span class="icon-btn"><svg class="icon"><use href="#i-user"></use></svg></span>
+          <span class="account-text">Tài khoản<b>Xin chào!</b></span>
+        </a>
+      </div>
+      <div class="mobile-search">
+        <form class="search-form" role="search">
+          <input type="search" placeholder="Tìm áo sơ mi, quần, hàng hiệu…" aria-label="Tìm kiếm">
+          <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
+        </form>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <div class="nav-inner">
+        <a href="category.html">Sản phẩm</a>
+        <a href="category.html?cat=shirt2h">Áo Sơ Mi 2 Hand</a>
+        <a href="category.html?cat=quan">Quần</a>
+        <a href="category.html?cat=ao">Áo</a>
+        <a href="category.html?cat=brand">Hàng Hiệu</a>
+        <a href="index.html#sao-do">Sào đồ</a>
+        <a href="#admin-orders">Đơn hàng</a>
+        <a href="category.html?sort=new">Mới nhất</a>
+        <a href="category.html?sort=discount" class="sale-link">Giá sốc</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>/</span><span>Admin – Up đồ bằng ảnh</span>
+      </nav>
+
+      <section class="up-hero">
+        <div class="up-hero-copy">
+          <div class="kicker">Khu vực admin • Cửu Thiên Shop</div>
+          <h1>Chụp ảnh – tự đo &amp; đăng lên web</h1>
+          <p>Dành cho admin: chụp ảnh món đồ, AI demo tự ước lượng chiều ngang – chiều dài và điền thông tin gợi ý. Admin chỉnh lại nếu cần rồi đăng lên web.</p>
+          <div class="up-steps">
+            <span><b>1</b> Chụp ảnh</span>
+            <span><b>2</b> AI tự đo</span>
+            <span><b>3</b> Duyệt &amp; đăng</span>
+          </div>
+        </div>
+        <div class="up-hero-art" aria-hidden="true">
+          <img src="assets/img/shirt-06.jpg" alt="">
+          <img src="assets/img/pants-03.jpg" alt="">
+        </div>
+      </section>
+
+      <div class="up-layout">
+        <form class="up-card" id="uploadForm" novalidate>
+          <div class="up-card-head">
+            <h2>Thông tin món đồ</h2>
+            <span class="up-badge" id="storageBadge">Cửu Thiên Shop – lưu trên máy chủ</span>
+          </div>
+
+          <div class="photo-wrap">
+            <label class="photo-drop" id="photoDrop" for="photoCamera" tabindex="0" aria-label="Chụp hoặc chọn ảnh món đồ">
+              <span class="photo-empty">
+                <span class="photo-icon"><svg class="icon"><use href="#i-camera"></use></svg></span>
+                <b>Chụp ảnh món đồ</b>
+                <span>Đặt đồ trên nền sáng, chụp thẳng mặt trước</span>
+                <span class="photo-pill">Mở camera</span>
+              </span>
+              <img id="photoPreview" alt="Ảnh món đồ" hidden>
+            </label>
+            <button class="photo-clear hidden" id="photoClear" type="button" aria-label="Xoá ảnh">
+              <svg class="icon icon-sm"><use href="#i-close"></use></svg>
+            </button>
+            <div class="scan-overlay" id="scanOverlay" hidden>
+              <span class="scan-line"></span>
+              <span class="scan-text"><svg class="icon icon-sm"><use href="#i-spark"></use></svg> AI demo đang đo &amp; nhận diện…</span>
+            </div>
+          </div>
+          <input type="file" id="photoCamera" accept="image/*" capture="environment" hidden>
+          <input type="file" id="photoLibrary" accept="image/*" hidden>
+          <div class="photo-actions">
+            <label class="btn ghost sm" for="photoCamera"><svg class="icon icon-sm"><use href="#i-camera"></use></svg> Chụp ảnh</label>
+            <label class="btn ghost sm" for="photoLibrary"><svg class="icon icon-sm"><use href="#i-upload"></use></svg> Chọn ảnh có sẵn</label>
+            <span class="photo-note">Ảnh được nén ngay trên máy trước khi gửi lên máy chủ demo.</span>
+          </div>
+          <small class="field-error" id="photoError">Vui lòng chụp hoặc chọn ảnh món đồ.</small>
+          <div class="auto-note">
+            <svg class="icon icon-sm"><use href="#i-spark"></use></svg>
+            <span>Chụp ảnh xong, AI demo tự đo vai – ngang – dài – tay và điền tên, màu, size, form, chất liệu, giá gợi ý. Admin chỉnh lại trước khi đăng.</span>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="target-box">
+            <div class="target-head">
+              <h3><svg class="icon"><use href="#i-hanger"></use></svg> Nơi đăng món đồ</h3>
+              <p>Chọn món sẽ lên sào trang chủ hay chỉ nằm trên sàn sản phẩm.</p>
+            </div>
+            <div class="target-grid" role="radiogroup" aria-label="Nơi đăng món đồ">
+              <label class="target-card">
+                <input type="radio" name="publishTarget" value="both" checked>
+                <span class="target-icon"><svg class="icon"><use href="#i-hanger"></use></svg></span>
+                <span class="target-text">
+                  <b>Sào đồ + Sàn</b>
+                  <small>Hiện trên sào trang chủ và trong danh mục sản phẩm.</small>
+                </span>
+              </label>
+              <label class="target-card">
+                <input type="radio" name="publishTarget" value="floor">
+                <span class="target-icon"><svg class="icon"><use href="#i-bag"></use></svg></span>
+                <span class="target-text">
+                  <b>Chỉ Sàn</b>
+                  <small>Chỉ nằm trong danh mục, không bao giờ xuất hiện trên sào.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field full">
+              <label for="upName">Tên món đồ <span class="req">*</span></label>
+              <input id="upName" name="name" type="text" maxlength="80" placeholder="VD: Sơ Mi Denim Levi's – Xanh nhạt" autocomplete="off">
+              <small class="field-error">Nhập tên món đồ (ít nhất 3 ký tự).</small>
+            </div>
+            <div class="field">
+              <label for="upCategory">Danh mục</label>
+              <select id="upCategory">
+                <option value="shirt2h">Áo sơ mi 2 hand</option>
+                <option value="quan">Quần</option>
+                <option value="ao">Áo</option>
+                <option value="brand">Hàng hiệu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="upCondition">Tình trạng</label>
+              <select id="upCondition">
+                <option>Like new</option>
+                <option>Đã dùng tốt</option>
+                <option>Vintage</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="upBrand">Thương hiệu</label>
+              <input id="upBrand" type="text" maxlength="40" placeholder="Levi's, Zara, Uniqlo…" autocomplete="off">
+              <small class="field-error">Nhập thương hiệu, hoặc ghi “Không rõ”.</small>
+            </div>
+            <div class="field">
+              <label for="upSize">Size</label>
+              <input id="upSize" type="text" maxlength="20" placeholder="M / L / 30…" autocomplete="off">
+              <small class="field-error">Nhập size của món đồ.</small>
+            </div>
+            <div class="field">
+              <label for="upColor">Màu sắc</label>
+              <input id="upColor" type="text" maxlength="40" placeholder="Xanh denim, đen…" autocomplete="off">
+              <small class="field-error">Nhập màu sắc chính của món đồ.</small>
+            </div>
+            <div class="field">
+              <label for="upMaterial">Chất liệu / vải</label>
+              <input id="upMaterial" type="text" maxlength="40" placeholder="Cotton, denim, linen…" autocomplete="off">
+              <small class="field-error">Nhập chất liệu để người mua biết rõ.</small>
+            </div>
+            <div class="field">
+              <label for="upFit">Form dáng</label>
+              <select id="upFit">
+                <option>Regular</option>
+                <option>Slim</option>
+                <option>Relaxed</option>
+                <option>Oversized</option>
+                <option>Skinny</option>
+                <option>Straight</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="upPrice">Giá bán <span class="req">*</span></label>
+              <div class="price-field">
+                <input id="upPrice" type="number" inputmode="numeric" min="1000" step="1000" placeholder="239000">
+                <span>₫</span>
+              </div>
+              <small class="field-error">Nhập giá bán lớn hơn 0 ₫.</small>
+            </div>
+          </div>
+
+          <div class="measure-box">
+            <div class="measure-head">
+              <div>
+                <h3><svg class="icon"><use href="#i-ruler"></use></svg> Số đo món đồ <span class="req">*</span></h3>
+                <p>Đặt món đồ phẳng trên bàn, đo theo đơn vị cm.</p>
+              </div>
+              <button class="ai-btn" type="button" id="autoMeasure">
+                <svg class="icon icon-sm"><use href="#i-spark"></use></svg> Tự đo từ ảnh
+              </button>
+            </div>
+            <div class="measure-grid">
+              <div class="field">
+                <label for="upShoulder">Ngang vai</label>
+                <div class="measure-input">
+                  <input id="upShoulder" type="number" inputmode="decimal" min="10" max="300" step="0.5" placeholder="45">
+                  <span>cm</span>
+                </div>
+                <small class="field-error">Áo cần nhập ngang vai từ 10–300 cm.</small>
+              </div>
+              <div class="field">
+                <label for="upWidth">Ngang ngực</label>
+                <div class="measure-input">
+                  <input id="upWidth" type="number" inputmode="decimal" min="10" max="300" step="0.5" placeholder="52">
+                  <span>cm</span>
+                </div>
+                <small class="field-error">Nhập chiều ngang từ 10–300 cm.</small>
+              </div>
+              <div class="field">
+                <label for="upLength">Dài áo / quần</label>
+                <div class="measure-input">
+                  <input id="upLength" type="number" inputmode="decimal" min="10" max="300" step="0.5" placeholder="70">
+                  <span>cm</span>
+                </div>
+                <small class="field-error">Nhập chiều dài từ 10–300 cm.</small>
+              </div>
+              <div class="field">
+                <label for="upSleeve">Dài tay</label>
+                <div class="measure-input">
+                  <input id="upSleeve" type="number" inputmode="decimal" min="10" max="300" step="0.5" placeholder="60">
+                  <span>cm</span>
+                </div>
+                <small class="field-error">Nếu nhập, dài tay phải từ 10–300 cm.</small>
+              </div>
+            </div>
+            <p class="measure-note">Áo: đo vai, ngang ngực, dài áo và dài tay. Quần: chỉ cần ngang hông và dài quần, bỏ trống vai/tay.</p>
+            <div class="measure-figures">
+              <figure>
+                <svg viewBox="0 0 140 150" role="img" aria-label="Đo chiều ngang từ nách trái sang nách phải">
+                  <path d="M48 24 30 32 14 56l16 14 10-8v66h60V62l10 8 16-14-16-24-18-8c-4 10-13 15-20 15s-16-5-20-15Z" fill="#fff" stroke="#d9cec6" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M34 64h72" stroke="#b0833f" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <path d="m34 64 7-4m-7 4 7 4M106 64l-7-4m7 4-7 4" stroke="#b0833f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                <figcaption><b>Chiều ngang</b><span>Đo từ nách trái sang nách phải (quần: ngang hông).</span></figcaption>
+              </figure>
+              <figure>
+                <svg viewBox="0 0 140 150" role="img" aria-label="Đo chiều dài từ vai xuống gấu">
+                  <path d="M48 24 30 32 14 56l16 14 10-8v66h60V62l10 8 16-14-16-24-18-8c-4 10-13 15-20 15s-16-5-20-15Z" fill="#fff" stroke="#d9cec6" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M130 30v104" stroke="#b0833f" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <path d="m130 30-4 7m4-7 4 7M130 134l-4-7m4 7 4-7" stroke="#b0833f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                <figcaption><b>Chiều dài</b><span>Đo từ vai xuống gấu áo (quần: từ cạp xuống gấu).</span></figcaption>
+              </figure>
+            </div>
+            <div class="ai-status" id="aiStatus" hidden>
+              <span class="ai-badge">AI demo</span>
+              <p id="aiStatusText"></p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label for="upDesc">Mô tả thêm</label>
+            <textarea id="upDesc" rows="3" maxlength="300" placeholder="Lỗi nhỏ, form rộng/chật, phụ kiện đi kèm…"></textarea>
+          </div>
+
+          <div class="up-submit">
+            <button class="btn" type="submit" id="uploadSubmit">
+              <svg class="icon icon-sm"><use href="#i-upload"></use></svg> Duyệt &amp; đăng lên web
+            </button>
+            <p>Bản demo: món admin up được lưu trên máy chủ demo để mọi thiết bị cùng WiFi xem chung. Khi mở file trực tiếp, dữ liệu chỉ lưu trong trình duyệt này.</p>
+          </div>
+        </form>
+
+        <aside class="up-aside">
+          <div class="preview-card">
+            <div class="preview-label">Xem trước sản phẩm</div>
+            <div class="preview-stage">
+              <div class="preview-rail"></div>
+              <div class="preview-hanger"><svg class="icon"><use href="#i-hanger"></use></svg></div>
+              <div class="preview-photo" id="previewPhoto">
+                <svg class="icon"><use href="#i-camera"></use></svg>
+                <span>Ảnh món đồ</span>
+              </div>
+              <div class="preview-name" id="previewName">Tên món đồ admin up</div>
+              <div class="preview-dims" id="previewDims">Vai – · Ngang – · Dài – · Tay – cm</div>
+              <div class="preview-price" id="previewPrice">0 ₫</div>
+              <div class="preview-target" id="previewTarget"><svg class="icon icon-sm"><use href="#i-hanger"></use></svg> Đăng cả sào đồ và sàn</div>
+            </div>
+            <p class="preview-note">Thông tin cập nhật ngay khi admin nhập.</p>
+          </div>
+          <div class="tip-card">
+            <h3>Mẹo chụp nhanh</h3>
+            <ul class="tip-list">
+              <li>Chụp trên nền trơn, đủ sáng, không dùng flash.</li>
+              <li>Chụp thẳng mặt trước để thấy rõ form dáng.</li>
+              <li>Giữ món đồ nằm gọn trong khung để AI demo ước lượng tốt hơn.</li>
+              <li>Kiểm tra lại số đo AI gợi ý trước khi đăng.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="section" id="my-rack">
+      <div class="container">
+        <div class="panel rack-panel my-rack-panel">
+          <div class="rack-head">
+            <div>
+              <div class="rack-kicker">Admin • Đăng lên web</div>
+              <h2>Món admin vừa up bằng ảnh</h2>
+              <p id="myRackCount">Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web demo.</p>
+            </div>
+            <div class="rack-head-actions">
+              <a class="btn ghost sm" href="index.html#sao-do">Xem sào trên trang chủ</a>
+              <a class="btn ghost sm" href="#admin-orders">Quản lý đơn hàng</a>
+            </div>
+          </div>
+          <div class="rack-wrap">
+            <div class="rack" id="myRack"></div>
+          </div>
+          <div class="rack-foot">
+            <span id="storageNote"><svg class="icon"><use href="#i-camera"></use></svg> Ảnh và thông tin lưu trên máy chủ demo – mọi thiết bị cùng WiFi xem được.</span>
+            <span>Tối đa 20 món · Sào chỉ hiện món chọn “Sào + Sàn”.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="admin-orders">
+      <div class="container">
+        <div class="panel admin-orders-panel">
+          <div class="admin-orders-head">
+            <div>
+              <div class="rack-kicker">Admin • Bán hàng</div>
+              <h2>Quản lý đơn hàng</h2>
+              <p id="adminOrderSource">Đơn hàng lưu trên máy chủ demo – admin xem được đơn từ mọi thiết bị cùng WiFi.</p>
+            </div>
+            <div class="admin-orders-actions">
+              <select id="adminOrderFilter" aria-label="Lọc đơn theo trạng thái">
+                <option value="all">Tất cả đơn</option>
+                <option value="pending">Chờ xác nhận</option>
+                <option value="confirmed">Đã xác nhận</option>
+                <option value="shipping">Đang giao</option>
+                <option value="completed">Hoàn tất</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+              <button class="btn ghost sm" type="button" id="adminOrderRefresh">
+                <svg class="icon icon-sm"><use href="#i-return"></use></svg> Tải lại
+              </button>
+            </div>
+          </div>
+          <div class="admin-order-stats">
+            <div><b id="adminStatOrders">0</b><span>Tổng đơn</span></div>
+            <div><b id="adminStatPending">0</b><span>Chờ xác nhận</span></div>
+            <div><b id="adminStatShipping">0</b><span>Đang giao</span></div>
+            <div><b id="adminStatRevenue">0 ₫</b><span>Đã thu (demo)</span></div>
+          </div>
+          <div class="admin-order-list" id="adminOrderList">
+            <div class="admin-order-empty">
+              <svg class="icon"><use href="#i-bag"></use></svg>
+              <b>Đang tải đơn hàng…</b>
+              <span>Đơn khách đặt trên web sẽ xuất hiện tại đây.</span>
+            </div>
+          </div>
+          <p class="info-note">Đơn COD: admin xác nhận đã thu tiền sau khi giao. Đơn chuyển khoản: admin kiểm tra và chuyển thanh toán sang “Đã thanh toán”. Thanh toán trong bản demo là mô phỏng.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-col">
+                    <a class="footer-logo" href="index.html">
+            <span class="footer-logo-crest" aria-hidden="true">
+              <svg class="footer-logo-crown" viewBox="0 0 44 28" focusable="false"><path d="M7 21 4 7l9 7L22 3l9 11 9-7-3 14H7Z"/><path d="M8 25h28"/></svg>
+              <span>EST. 2024</span>
+            </span>
+            <span class="footer-logo-name">Cửu Thiên</span>
+            <span class="footer-logo-shop" aria-hidden="true"><i></i><b>SHOP</b><i></i></span>
+            <span class="footer-logo-tagline">Đơn giản nhưng đẳng cấp</span>
+          </a>
+          <p class="footer-note">Cửu Thiên Shop – bản demo giao diện web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
+          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Dữ liệu sản phẩm, giá và thương hiệu chỉ mang tính minh họa.</p>
+          <div class="pay-row">
+            <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">COD</span><span class="pay-chip">Chuyển khoản</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Về chúng tôi</h3>
+          <ul>
+            <li><a href="thong-tin.html#gioi-thieu">Giới thiệu</a></li>
+            <li><a href="thong-tin.html#cach-mua">Cách mua hàng</a></li>
+            <li><a href="thong-tin.html#xac-thuc">Xác thực hàng hiệu</a></li>
+            <li><a href="thong-tin.html#lien-he">Liên hệ</a></li>
+            <li><a href="dang-ban.html">Admin up đồ bằng ảnh</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Chính sách</h3>
+          <ul>
+            <li><a href="thong-tin.html#doi-tra">Đổi trả 7 ngày</a></li>
+            <li><a href="thong-tin.html#van-chuyen">Vận chuyển</a></li>
+            <li><a href="thong-tin.html#bao-mat">Bảo mật thông tin</a></li>
+            <li><a href="thong-tin.html#dieu-khoan">Điều khoản sử dụng</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Đăng ký nhận tin</h3>
+          <p class="footer-note">Nhận bộ sưu tập mới và deal 2 hand mỗi tuần.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email của bạn" aria-label="Email">
+            <button class="btn sm" type="submit">Gửi</button>
+          </form>
+          <p class="footer-note" style="margin-top:12px">Hotline demo: 0900 000 000<br>TP. Hồ Chí Minh</p>
+        </div>
+      </div>
+      <div class="footer-disclaimer">Website demo giao diện – không phải cửa hàng thật. Mọi giao dịch, giá bán và thông tin xác thực đều là dữ liệu minh họa.</div>
+      <div class="footer-bottom">
+        <span>© 2026 Cửu Thiên Shop. Bản demo phục vụ review giao diện.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

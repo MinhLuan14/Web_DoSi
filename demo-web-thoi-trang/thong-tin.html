@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta name="description" content="Thông tin, chính sách và gợi ý phối đồ của Cửu Thiên Shop – bản demo giao diện thời trang nam.">
+  <title>Thông tin, Style &amp; Chính sách | Cửu Thiên Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cuu-thien-theme.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 7.2V5.7A2.4 2.4 0 1 1 14.4 3.3"/><path d="M12 7.2 3.2 13.4A1.2 1.2 0 0 0 3.9 15.5h16.2a1.2 1.2 0 0 0 .7-2.1L12 7.2Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-top">
+            <a class="logo" href="index.html">
+        <span class="logo-crest" aria-hidden="true">
+          <svg class="logo-crown" viewBox="0 0 44 28" focusable="false"><path d="M7 21 4 7l9 7L22 3l9 11 9-7-3 14H7Z"/><path d="M8 25h28"/></svg>
+          <span>EST. 2024</span>
+        </span>
+        <span class="logo-name">Cửu Thiên</span>
+        <span class="logo-shop" aria-hidden="true"><i></i><b>SHOP</b><i></i></span>
+      </a>
+      <nav class="top-links">
+        <a href="index.html">Shopping</a>
+        <a class="active" href="thong-tin.html#style">Style</a>
+      </nav>
+      <form class="search-form desktop-only" role="search">
+        <input type="search" placeholder="Tìm áo sơ mi, quần, hàng hiệu…" aria-label="Tìm kiếm">
+        <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
+      </form>
+      <div class="header-actions">
+        <a class="up-btn" href="dang-ban.html" aria-label="Khu admin – up đồ bằng ảnh">
+          <svg class="icon"><use href="#i-camera"></use></svg><span>Admin up đồ</span>
+        </a>
+        <button class="icon-btn notify-btn" type="button" data-notify aria-label="Thông báo">
+          <svg class="icon"><use href="#i-bell"></use></svg>
+        </button>
+        <button class="icon-btn" type="button" data-cart-open aria-label="Giỏ hàng">
+          <svg class="icon"><use href="#i-bag"></use></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <a class="account" href="#" data-account>
+          <span class="icon-btn"><svg class="icon"><use href="#i-user"></use></svg></span>
+          <span class="account-text">Tài khoản<b>Xin chào!</b></span>
+        </a>
+      </div>
+      <div class="mobile-search">
+        <form class="search-form" role="search">
+          <input type="search" placeholder="Tìm áo sơ mi, quần, hàng hiệu…" aria-label="Tìm kiếm">
+          <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
+        </form>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <div class="nav-inner">
+        <a href="category.html">Sản phẩm</a>
+        <a href="category.html?cat=shirt2h">Áo Sơ Mi 2 Hand</a>
+        <a href="category.html?cat=quan">Quần</a>
+        <a href="category.html?cat=ao">Áo</a>
+        <a href="category.html?cat=brand">Hàng Hiệu</a>
+        <a href="index.html#sao-do">Sào đồ</a>
+        <a href="category.html?sort=new">Mới nhất</a>
+        <a href="category.html?sort=discount" class="sale-link">Giá sốc</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>/</span><span>Thông tin &amp; Style</span>
+      </nav>
+
+      <section class="info-hero">
+        <div class="kicker">Thông tin • Style • Cửu Thiên</div>
+        <h1>Về Cửu Thiên Shop</h1>
+        <p>Trang tổng hợp thông tin, chính sách demo và gợi ý phối đồ nam. Mọi nội dung dưới đây phục vụ review giao diện – không phải website bán hàng đang hoạt động thật.</p>
+        <div class="info-hero-tags">
+          <span>Áo sơ mi 2 hand</span>
+          <span>Quần &amp; áo nam</span>
+          <span>Hàng hiệu minh họa</span>
+          <span>Admin up đồ bằng ảnh</span>
+        </div>
+      </section>
+
+      <nav class="info-toc" aria-label="Mục lục thông tin">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#style">Style</a>
+        <a href="#cach-mua">Cách mua hàng</a>
+        <a href="#xac-thuc">Xác thực hàng hiệu</a>
+        <a href="#doi-tra">Đổi trả 7 ngày</a>
+        <a href="#van-chuyen">Vận chuyển</a>
+        <a href="#bao-mat">Bảo mật thông tin</a>
+        <a href="#dieu-khoan">Điều khoản</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <section class="section info-panel" id="gioi-thieu">
+        <div class="panel">
+          <div class="section-head"><h2>Giới thiệu</h2></div>
+          <div class="brand-intro">
+            <figure class="brand-intro-mark">
+              <img src="assets/img/logo-cuu-thien.jpg" alt="Logo Cửu Thiên Shop – Đơn giản nhưng đẳng cấp" width="1025" height="1024" loading="lazy">
+              <figcaption>
+                <b>Cửu Thiên Shop</b>
+                <span>Đơn giản nhưng đẳng cấp</span>
+              </figcaption>
+            </figure>
+            <div class="brand-intro-copy">
+              <p>Cửu Thiên Shop là bản demo giao diện dành cho cửa hàng thời trang nam, tập trung vào áo sơ mi 2 hand, quần jeans/kaki, áo basic và hàng hiệu đã xác thực.</p>
+              <p>Website được xây dựng bằng HTML, CSS và JavaScript thuần, chạy được không cần bước build. Dữ liệu sản phẩm, giá bán, thương hiệu và đánh giá đều là dữ liệu minh họa.</p>
+              <ul class="tip-list">
+                <li>72 sản phẩm mẫu cộng các món admin đăng lên sàn, có bộ lọc, tìm kiếm, sắp xếp và trang chi tiết.</li>
+                <li>Giỏ hàng, đặt hàng, hủy đơn, thanh toán mô phỏng, yêu thích và đăng ký nhận tin hoạt động trong phạm vi demo.</li>
+                <li>Admin có thể chụp ảnh, để AI demo tự đo vai – ngực – dài – tay và chọn đăng lên sào + sàn hoặc chỉ sàn (tối đa 20 món).</li>
+                <li>Trang chi tiết có đủ số đo, chất liệu, form dáng; chạm/kéo lên ảnh để món đồ nghiêng và lắc nhẹ.</li>
+                <li>Khi chạy bằng server demo, ảnh, món admin đăng và đơn hàng được lưu trên máy chủ để nhiều thiết bị cùng xem.</li>
+                <li>Admin quản lý đơn, cập nhật trạng thái giao hàng và xác nhận thanh toán tại trang Admin up đồ.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="style">
+        <div class="panel">
+          <div class="section-head">
+            <h2>Style – 3 cách phối nhanh</h2>
+            <a href="category.html?sort=new">Xem món mới <svg class="icon icon-sm"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <p class="section-sub">Gợi ý phối đồ nam từ các nhóm sản phẩm trong demo. Bấm vào từng thẻ để mở danh mục liên quan.</p>
+          <div class="style-grid">
+            <a class="style-card" href="category.html?cat=shirt2h">
+              <img src="assets/img/shirt-02.jpg" alt="Áo sơ mi 2 hand phối jeans">
+              <div>
+                <span>Outfit 01 • Sơ mi 2 hand</span>
+                <b>Sơ mi nhạt + jeans xanh</b>
+                <p>Chọn sơ mi form vừa, sơ vin hờ với jeans suông. Giữ giày và thắt lưng cùng tông nâu hoặc đen.</p>
+              </div>
+            </a>
+            <a class="style-card" href="category.html?q=kaki">
+              <img src="assets/img/pants-03.jpg" alt="Quần kaki phối áo polo">
+              <div>
+                <span>Outfit 02 • Basic hằng ngày</span>
+                <b>Kaki + polo trơn</b>
+                <p>Quần kaki ống đứng, polo vừa người và sneaker trắng là combo gọn gàng cho đi làm hoặc đi học.</p>
+              </div>
+            </a>
+            <a class="style-card" href="category.html?q=khoac">
+              <img src="assets/img/jacket-01.jpg" alt="Áo khoác layer với áo thun">
+              <div>
+                <span>Outfit 03 • Layer nhẹ</span>
+                <b>Áo khoác + tee + quần tối màu</b>
+                <p>Layer một lớp áo khoác mỏng ngoài tee trơn. Giữ quần tối màu để tổng thể gọn và dễ phối.</p>
+              </div>
+            </a>
+          </div>
+          <p class="info-note">Ảnh và sản phẩm chỉ mang tính minh họa cho bố cục demo.</p>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="cach-mua">
+        <div class="panel">
+          <div class="section-head"><h2>Cách mua hàng</h2></div>
+          <div class="info-steps">
+            <div><b>1</b><div><strong>Chọn sản phẩm</strong><span>Dùng tìm kiếm, bộ lọc danh mục, size, giá hoặc tình trạng.</span></div></div>
+            <div><b>2</b><div><strong>Thêm vào giỏ</strong><span>Chọn size ở trang chi tiết rồi bấm “Thêm vào giỏ” hoặc “Mua ngay”.</span></div></div>
+            <div><b>3</b><div><strong>Đặt hàng</strong><span>Mở giỏ hàng, kiểm tra số lượng, nhập thông tin nhận hàng, áp dụng mã giảm giá nếu có và chọn COD, chuyển khoản hoặc thẻ demo.</span></div></div>
+            <div><b>4</b><div><strong>Theo dõi đơn</strong><span>Bấm “Tài khoản” trên header để xem trạng thái, lịch sử đơn, thanh toán lại hoặc hủy đơn khi còn được phép.</span></div></div>
+          </div>
+          <p class="info-note">Thanh toán, hoàn tiền và vận chuyển là mô phỏng – không có giao dịch thật. Đơn hàng lưu trên server demo khi chạy <b>node server.js</b>, hoặc trong trình duyệt khi mở file trực tiếp.</p>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="xac-thuc">
+        <div class="panel">
+          <div class="section-head"><h2>Xác thực hàng hiệu</h2></div>
+          <p>Trong bản demo, badge “Đã xác thực” mô phỏng bước kiểm tra tem mác, form dáng, đường may, chất liệu và phụ kiện đi kèm.</p>
+          <ul class="tip-list">
+            <li>Kiểm tra tem chính, tem phụ và mã nội bộ minh họa.</li>
+            <li>Đối chiếu form dáng, đường may và chất liệu với mô tả sản phẩm.</li>
+            <li>Ghi rõ tình trạng: Like new, Đã dùng tốt hoặc Vintage.</li>
+            <li>Không sử dụng tem thật hoặc hình ảnh thương hiệu thật trong bản demo.</li>
+          </ul>
+          <p class="info-note">Đây là mô tả quy trình minh họa, không phải dịch vụ thẩm định hàng hiệu thật.</p>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="doi-tra">
+        <div class="panel">
+          <div class="section-head"><h2>Đổi trả 7 ngày</h2></div>
+          <p>Bản demo mô phỏng chính sách đổi trả trong 7 ngày kể từ khi nhận hàng nếu sản phẩm sai mô tả, sai size đã chọn hoặc có lỗi chưa được ghi rõ.</p>
+          <ul class="tip-list">
+            <li>Sản phẩm còn nguyên trạng, chưa qua sử dụng và còn đầy đủ phụ kiện đi kèm.</li>
+            <li>Liên hệ hotline demo kèm mã đơn và ảnh chụp tình trạng sản phẩm.</li>
+            <li>Chi phí vận chuyển đổi trả sẽ được thỏa thuận khi vận hành thật.</li>
+          </ul>
+          <p class="info-note">Chính sách chính thức sẽ do cửa hàng cập nhật khi website được đưa vào sử dụng thật.</p>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="van-chuyen">
+        <div class="panel">
+          <div class="section-head"><h2>Vận chuyển</h2></div>
+          <p>Đơn hàng trong bản demo không được giao thật. Phần này mô tả cách thông tin vận chuyển hiển thị khi cửa hàng vận hành.</p>
+          <ul class="tip-list">
+            <li>Nội thành TP.HCM: dự kiến 1–2 ngày làm việc (demo).</li>
+            <li>Các tỉnh thành khác: dự kiến 2–5 ngày làm việc (demo).</li>
+            <li>Phí vận chuyển demo 30.000 ₫; miễn phí cho đơn từ 500.000 ₫.</li>
+            <li>Admin cập nhật trạng thái Chờ xác nhận → Đã xác nhận → Đang giao → Hoàn tất tại trang Admin up đồ.</li>
+            <li>Đơn hàng được đóng gói và kiểm tra trước khi giao.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="bao-mat">
+        <div class="panel">
+          <div class="section-head"><h2>Bảo mật thông tin</h2></div>
+          <p>Bản demo không gửi dữ liệu cá nhân đến máy chủ bên thứ ba. Giỏ hàng, yêu thích, hồ sơ khách, email đăng ký và liên hệ được lưu trong <b>localStorage</b> của trình duyệt. Khi chạy bằng Node server, đơn hàng và món admin đăng được lưu trên máy chủ demo.</p>
+          <ul class="tip-list">
+            <li>Bạn có thể xóa dữ liệu demo trong mục “Tài khoản” trên header.</li>
+            <li>Ảnh admin đăng và đơn hàng được lưu trên máy chủ demo khi chạy bằng Node server.</li>
+            <li>Form thẻ demo chỉ lưu 4 số cuối, không lưu số thẻ đầy đủ hay CVV.</li>
+            <li>Không nhập thông tin nhạy cảm thật vào các biểu mẫu demo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="dieu-khoan">
+        <div class="panel">
+          <div class="section-head"><h2>Điều khoản sử dụng</h2></div>
+          <p>Website này là bản demo giao diện phục vụ review và trình diễn. Nội dung, hình ảnh, giá bán, thương hiệu và thông tin xác thực đều là dữ liệu minh họa.</p>
+          <ul class="tip-list">
+            <li>Không sử dụng website để thực hiện giao dịch mua bán thật.</li>
+            <li>Không sao chép nội dung, hình ảnh hoặc thương hiệu của bên thứ ba.</li>
+            <li>Khi chuyển sang vận hành thật, cần thay dữ liệu mẫu bằng catalog và chính sách chính thức.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section info-panel" id="lien-he">
+        <div class="panel">
+          <div class="section-head"><h2>Liên hệ</h2></div>
+          <div class="contact-info">
+            <p><b>Hotline demo:</b> 0900 000 000</p>
+            <p><b>Email demo:</b> hello@cuuthienshop.local</p>
+            <p><b>Địa chỉ demo:</b> TP. Hồ Chí Minh</p>
+          </div>
+          <form class="contact-form" data-contact>
+            <div class="field-grid">
+              <div class="field">
+                <label for="contactName">Tên của bạn</label>
+                <input id="contactName" name="name" type="text" placeholder="Ví dụ: Minh" maxlength="60">
+              </div>
+              <div class="field">
+                <label for="contactInfo">Email hoặc số điện thoại</label>
+                <input id="contactInfo" name="contact" type="text" placeholder="Email / SĐT demo" maxlength="80">
+              </div>
+              <div class="field full">
+                <label for="contactMessage">Nội dung</label>
+                <textarea id="contactMessage" name="message" placeholder="Bạn muốn hỏi về sản phẩm, size hay quy trình admin up đồ?" maxlength="500"></textarea>
+              </div>
+            </div>
+            <button class="btn" type="submit">Gửi liên hệ demo</button>
+            <p class="info-note">Liên hệ được lưu trên trình duyệt này để minh họa. Bản demo không gửi email hay gọi lại.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-col">
+                    <a class="footer-logo" href="index.html">
+            <span class="footer-logo-crest" aria-hidden="true">
+              <svg class="footer-logo-crown" viewBox="0 0 44 28" focusable="false"><path d="M7 21 4 7l9 7L22 3l9 11 9-7-3 14H7Z"/><path d="M8 25h28"/></svg>
+              <span>EST. 2024</span>
+            </span>
+            <span class="footer-logo-name">Cửu Thiên</span>
+            <span class="footer-logo-shop" aria-hidden="true"><i></i><b>SHOP</b><i></i></span>
+            <span class="footer-logo-tagline">Đơn giản nhưng đẳng cấp</span>
+          </a>
+          <p class="footer-note">Cửu Thiên Shop – bản demo giao diện web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
+          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Dữ liệu sản phẩm, giá và thương hiệu chỉ mang tính minh họa.</p>
+          <div class="pay-row">
+            <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">COD</span><span class="pay-chip">Chuyển khoản</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Về chúng tôi</h3>
+          <ul>
+            <li><a href="thong-tin.html#gioi-thieu">Giới thiệu</a></li>
+            <li><a href="thong-tin.html#cach-mua">Cách mua hàng</a></li>
+            <li><a href="thong-tin.html#xac-thuc">Xác thực hàng hiệu</a></li>
+            <li><a href="thong-tin.html#lien-he">Liên hệ</a></li>
+            <li><a href="dang-ban.html">Admin up đồ bằng ảnh</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Chính sách</h3>
+          <ul>
+            <li><a href="thong-tin.html#doi-tra">Đổi trả 7 ngày</a></li>
+            <li><a href="thong-tin.html#van-chuyen">Vận chuyển</a></li>
+            <li><a href="thong-tin.html#bao-mat">Bảo mật thông tin</a></li>
+            <li><a href="thong-tin.html#dieu-khoan">Điều khoản sử dụng</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Đăng ký nhận tin</h3>
+          <p class="footer-note">Nhận bộ sưu tập mới và deal 2 hand mỗi tuần.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email của bạn" aria-label="Email">
+            <button class="btn sm" type="submit">Gửi</button>
+          </form>
+          <p class="footer-note" style="margin-top:12px">Hotline demo: 0900 000 000<br>TP. Hồ Chí Minh</p>
+        </div>
+      </div>
+      <div class="footer-disclaimer">Website demo giao diện – không phải cửa hàng thật. Mọi giao dịch, giá bán và thông tin xác thực đều là dữ liệu minh họa.</div>
+      <div class="footer-bottom">
+        <span>© 2026 Cửu Thiên Shop. Bản demo phục vụ review giao diện.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
