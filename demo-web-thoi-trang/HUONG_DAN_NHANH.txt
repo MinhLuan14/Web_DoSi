@@ -1,57 +1,43 @@
 CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
-================================
 
-1. CHẠY DEMO
-- Cách nhanh: nhấp đúp MO_DEMO.bat.
-- Hoặc mở Terminal tại thư mục này và chạy:
-    node server.js
-  Sau đó mở http://localhost:5500
+1. CHẠY ỨNG DỤNG
+- Nhanh: double-click KHOI_DONG.bat.
+- Hoặc terminal: node server.js
+- Mở trình duyệt: http://localhost:5500
 
-- Điện thoại cùng WiFi: mở địa chỉ LAN mà server in ra,
-  ví dụ http://192.168.2.7:5500 (địa chỉ có thể khác).
-  Nếu không mở được, kiểm tra Windows Firewall cho Node.js
-  và chắc chắn điện thoại dùng cùng mạng WiFi.
+2. TRANG CHÍNH
+- Trang chủ: banner, sản phẩm bán chạy, danh mục, hàng hiệu.
+- Danh mục: lọc theo loại, size, tình trạng, giá, thương hiệu.
+- Chi tiết sản phẩm: ảnh, số đo, thêm giỏ.
+- Thông tin: giới thiệu, style, chính sách.
 
-2. CHỨC NĂNG CHÍNH
-- Trang chủ, danh mục, tìm kiếm, lọc sản phẩm, trang chi tiết.
-- Giỏ hàng, đặt hàng, mã giảm giá, phí vận chuyển.
-- Thanh toán mô phỏng: COD, chuyển khoản, thẻ demo.
-- Tài khoản: xem đơn, chi tiết đơn, hủy đơn, thanh toán lại.
-- Admin up đồ bằng ảnh tại dang-ban.html (tối đa 20 món).
-- Chọn "Sào đồ + Sàn": hiện trên sào trang chủ và trong danh mục.
-- Chọn "Chỉ Sàn": chỉ nằm trong danh mục/tìm kiếm, không lên sào.
-- Số đo áo: ngang vai, ngang ngực, dài áo, dài tay; kèm vải,
-  form dáng, size, màu, tình trạng, thương hiệu, giá, mô tả.
-- Chạm/kéo lên ảnh sản phẩm để món đồ nghiêng và lắc nhẹ.
-- Admin quản lý đơn tại dang-ban.html#admin-orders.
-- Yêu thích, thông báo, đăng ký nhận tin, form liên hệ.
-- Nhận diện Cửu Thiên: đen – kem – vàng đồng, logo chữ script
-  kèm vương miện, tagline "Đơn giản nhưng đẳng cấp".
+3. MÃ GIẢM GIÁ
+- SAVE10, NEWBIE, FREESHIP, Cửu Thiên 10.
 
-3. MÃ GIẢM GIÁ DEMO
-- WELCOME10: giảm 10%, tối đa 50.000 ₫, đơn từ 200.000 ₫.
-- FREESHIP: miễn phí vận chuyển, đơn từ 300.000 ₫.
+4. ADMIN
+- Mở dang-ban.html.
+- Chụp/chọn ảnh, AI gợi ý số đo & thông tin, chỉnh lại, đăng.
+- Chọn "Sào đồ + Sàn" hoặc "Chỉ sàn".
+- Quản lý đơn hàng ở cuối trang admin.
 
-4. LƯU Ý
-- Đây là bản demo giao diện, không phải cửa hàng thật.
-- Không có giao dịch thanh toán, vận chuyển hay hoàn tiền thật.
-- Không nhập số thẻ thật. Form thẻ demo chỉ lưu 4 số cuối.
-- Dữ liệu đơn hàng và món admin đăng nằm trên server demo
-  khi chạy bằng Node; khi mở file trực tiếp sẽ dùng localStorage.
-- Có thể đặt store/orders.json về [] để xóa đơn demo trên server.
-- Repo nhóm: https://github.com/MinhLuan14/Web_DoSi
-  (xem README mục "Làm việc nhóm & nâng cấp database").
+5. THANH TOÁN
+- COD: admin xác nhận đã thu.
+- Chuyển khoản: admin kiểm tra và chuyển thanh toán sang "Đã thanh toán".
+- Thẻ: mô phỏng, chỉ lưu 4 số cuối.
 
-5. CẤU TRÚC NHANH
-- index.html       Trang chủ + sào đồ admin đăng
-- category.html    Danh mục / tìm kiếm
-- product.html     Chi tiết sản phẩm
-- dang-ban.html    Admin up đồ + quản lý đơn
-- thong-tin.html   Thông tin, chính sách, liên hệ
-- js/app.js        Toàn bộ tương tác
-- css/style.css    Giao diện nền
-- css/cuu-thien-theme.css  Theme Cửu Thiên
-- assets/img/logo-cuu-thien.jpg  Logo gốc
-- server.js        Server + API upload + API đơn hàng
-- uploads/         Ảnh món admin đăng
-- store/           Đơn hàng lưu trên server
+6. DỮ LIỆU
+- Món admin đăng lưu trên máy chủ, thư mục uploads/.
+- Đơn hàng lưu trong store/orders.json.
+- Reset: đặt store/orders.json về [] và xóa ảnh trong uploads/.
+
+7. CẤU TRÚC
+-web-thoi-trang/
+  index.html, category.html, product.html, thong-tin.html, dang-ban.html
+  css/ (style.css, cuu-thien-theme.css)
+  js/app.js
+  data/products.js
+  assets/img/
+  uploads/, store/
+  server.js, KHOI_DONG.bat
+
+Lưu ý: API admin không có đăng nhập thật – chỉ dùng nội bộ. Khi vận hành công khai, cần thêm xác thực.

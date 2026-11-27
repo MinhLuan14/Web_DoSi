@@ -1,4 +1,4 @@
-/* Cửu Thiên Shop – demo data: 72 sản phẩm mẫu. Hình ảnh: Pexels/Unsplash (minh họa). */
+/* Cửu Thiên Shop – dữ liệu mẫu: 72 sản phẩm mẫu. Hình ảnh: Pexels/Unsplash (minh họa). */
 (function () {
   const range = (n, prefix) =>
     Array.from({ length: n }, (_, i) => `assets/img/${prefix}-${String(i + 1).padStart(2, '0')}.jpg`);

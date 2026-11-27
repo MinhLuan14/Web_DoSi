@@ -175,7 +175,7 @@ async function handleUploadsApi(req, res, pathname) {
 
     const uploads = readUploads();
     if (uploads.length >= UPLOAD_LIMIT) {
-      return sendJSON(res, 409, { error: 'Web demo đã đủ ' + UPLOAD_LIMIT + ' món. Gỡ bớt một món trước khi đăng thêm.' });
+      return sendJSON(res, 409, { error: 'Web đã đủ ' + UPLOAD_LIMIT + ' món. Gỡ bớt một món trước khi đăng thêm.' });
     }
 
     const id = 'up-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
@@ -398,16 +398,16 @@ async function handleOrdersApi(req, res, pathname, url) {
     const now = Date.now();
     if (method === 'card') {
       const last4 = cleanText(payload.last4, 4);
-      if (!/^\d{4}$/.test(last4)) return sendJSON(res, 400, { error: 'Thông tin thẻ demo chưa hợp lệ.' });
+      if (!/^\d{4}$/.test(last4)) return sendJSON(res, 400, { error: 'Thông tin thẻ chưa hợp lệ.' });
       order.paymentMethod = 'card';
       order.paymentStatus = 'paid';
       order.paymentLast4 = last4;
       order.paidAt = now;
       if (order.status === 'pending') order.status = 'confirmed';
       order.updatedAt = now;
-      order.history.push(orderHistoryEntry('confirmed', now, 'Thanh toán thẻ demo thành công (•••• ' + last4 + ')'));
+      order.history.push(orderHistoryEntry('confirmed', now, 'Thanh toán thẻ thành công (•••• ' + last4 + ')'));
       writeOrders(orders);
-      return sendJSON(res, 200, { order, message: 'Thanh toán thẻ demo thành công.' });
+      return sendJSON(res, 200, { order, message: 'Thanh toán thẻ thành công.' });
     }
     if (method === 'bank') {
       order.paymentMethod = 'bank';
@@ -415,7 +415,7 @@ async function handleOrdersApi(req, res, pathname, url) {
       order.updatedAt = now;
       order.history.push(orderHistoryEntry(order.status, now, 'Khách báo đã chuyển khoản – chờ admin xác nhận'));
       writeOrders(orders);
-      return sendJSON(res, 200, { order, message: 'Đã ghi nhận chuyển khoản demo, chờ admin xác nhận.' });
+      return sendJSON(res, 200, { order, message: 'Đã ghi nhận chuyển khoản, chờ admin xác nhận.' });
     }
     return sendJSON(res, 400, { error: 'Phương thức thanh toán không hợp lệ.' });
   }

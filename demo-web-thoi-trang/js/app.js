@@ -4,13 +4,13 @@
 
   const PRODUCTS = window.PRODUCTS || [];
   const CATEGORY_LABELS = window.CATEGORY_LABELS || {};
-  const CART_KEY = 'demo_cart_v1';
-  const WISH_KEY = 'demo_wish_v1';
-  const UPLOAD_KEY = 'demo_uploads_v1';
-  const ORDER_KEY = 'demo_orders_v1';
-  const NEWSLETTER_KEY = 'demo_newsletters_v1';
-  const CONTACT_KEY = 'demo_contacts_v1';
-  const CUSTOMER_KEY = 'demo_customer_v1';
+  const CART_KEY = 'ct_cart_v1';
+  const WISH_KEY = 'ct_wish_v1';
+  const UPLOAD_KEY = 'ct_uploads_v1';
+  const ORDER_KEY = 'ct_orders_v1';
+  const NEWSLETTER_KEY = 'ct_newsletters_v1';
+  const CONTACT_KEY = 'ct_contacts_v1';
+  const CUSTOMER_KEY = 'ct_customer_v1';
   const UPLOAD_LIMIT = 20;
   const SHIPPING_FEE = 30000;
   const FREE_SHIPPING_FROM = 500000;
@@ -46,7 +46,7 @@
   const PAYMENT_METHOD_LABELS = {
     cod: 'Thanh toán khi nhận hàng (COD)',
     bank: 'Chuyển khoản ngân hàng',
-    card: 'Thẻ tín dụng / ghi nợ (demo)'
+    card: 'Thẻ tín dụng / ghi nợ'
   };
   const ORDER_STATUSES = ['pending', 'confirmed', 'shipping', 'completed', 'cancelled'];
   const PAYMENT_STATUSES = ['unpaid', 'pending_verification', 'paid', 'refunded'];
@@ -139,7 +139,7 @@
     if (badge) badge.textContent = server ? 'Cửu Thiên · lưu máy chủ' : 'Cửu Thiên · lưu máy này';
     if (note) {
       note.textContent = server
-        ? 'Ảnh và thông tin lưu trên máy chủ demo của Cửu Thiên Shop – mọi thiết bị cùng WiFi xem được.'
+        ? 'Ảnh và thông tin lưu trên máy chủ của Cửu Thiên Shop – mọi thiết bị cùng WiFi xem được.'
         : 'Chưa kết nối máy chủ – ảnh chỉ lưu tạm trên trình duyệt này.';
     }
   }
@@ -178,7 +178,7 @@
     }
     const uploads = getLocalUploads();
     if (uploads.length >= UPLOAD_LIMIT) {
-      return { ok: false, error: 'Web demo tối đa ' + UPLOAD_LIMIT + ' món – gỡ bớt để đăng thêm.' };
+      return { ok: false, error: 'Web tối đa ' + UPLOAD_LIMIT + ' món – gỡ bớt để đăng thêm.' };
     }
     const localItem = Object.assign({}, item, { id: 'up-' + Date.now(), createdAt: Date.now() });
     const next = uploads.concat(localItem);
@@ -476,13 +476,13 @@
         if (entry.paymentStatus === 'paid') return;
         if (method === 'card') {
           const last4 = String((details && details.last4) || '').replace(/\D/g, '').slice(-4);
-          if (!/^\d{4}$/.test(last4)) throw new Error('Thông tin thẻ demo chưa hợp lệ.');
+          if (!/^\d{4}$/.test(last4)) throw new Error('Thông tin thẻ chưa hợp lệ.');
           entry.paymentMethod = 'card';
           entry.paymentStatus = 'paid';
           entry.paymentLast4 = last4;
           entry.paidAt = now;
           if (entry.status === 'pending') entry.status = 'confirmed';
-          entry.history = (entry.history || []).concat({ status: 'confirmed', at: now, note: 'Thanh toán thẻ demo thành công (•••• ' + last4 + ')' });
+          entry.history = (entry.history || []).concat({ status: 'confirmed', at: now, note: 'Thanh toán thẻ thành công (•••• ' + last4 + ')' });
         } else if (method === 'bank') {
           entry.paymentMethod = 'bank';
           entry.paymentStatus = 'pending_verification';
@@ -633,7 +633,7 @@
     const html =
       '<div class="account-card">' +
       '  <div class="account-avatar"><svg class="icon"><use href="#i-user"></use></svg></div>' +
-      '  <div><b>' + esc(customer.name || 'Khách demo') + '</b><span>' +
+      '  <div><b>' + esc(customer.name || 'Khách') + '</b><span>' +
       (customer.phone ? esc(customer.phone) + ' · ' : '') +
       (customer.address ? esc(customer.address) : 'Thông tin nhận hàng sẽ được lưu sau lần đặt hàng đầu tiên.') +
       '</span></div>' +
@@ -676,9 +676,9 @@
       '</div>' +
       '<p class="info-note">' +
       (result.source === 'server'
-        ? 'Đơn hàng được lưu trên máy chủ demo và gắn với trình duyệt này. Admin xem và cập nhật trạng thái tại trang Admin up đồ.'
+        ? 'Đơn hàng được lưu trên máy chủ và gắn với trình duyệt này. Admin xem và cập nhật trạng thái tại trang Admin up đồ.'
         : 'Chưa kết nối máy chủ – đơn hàng chỉ lưu trên trình duyệt này. Chạy server để đơn được lưu tập trung.') +
-      ' Thanh toán trong bản demo là mô phỏng, không có giao dịch thật.</p>';
+      ' Thanh toán trong bản chính thức là mô phỏng, không có giao dịch thật.</p>';
     openInfo('Tài khoản & đơn hàng', html);
 
     const clearButton = $('#infoBody [data-account-clear]');
@@ -729,7 +729,7 @@
     openInfo(
       'Thông báo',
       '<div class="notify-list">' + rows.join('') + '</div>' +
-      '<p class="info-note">Thông báo được tổng hợp từ đơn hàng và sào đồ demo. Không phải thông báo đẩy thời gian thực.</p>'
+      '<p class="info-note">Thông báo được tổng hợp từ đơn hàng và sào đồ. Không phải thông báo đẩy thời gian thực.</p>'
     );
   }
 
@@ -774,7 +774,7 @@
       adminUpload: true,
       publishTarget: upload.publishTarget === 'floor' ? 'floor' : 'both',
       createdAt: Number(upload.createdAt) || 0,
-      desc: upload.desc || 'Món đồ do admin đăng bằng ảnh và đo kích thước trong bản demo.',
+      desc: upload.desc || 'Món đồ do admin đăng bằng ảnh và đo kích thước trong bản chính thức.',
       sold: 0,
       rating: 5,
       reviews: 0,
@@ -926,7 +926,7 @@
       '  <div class="drawer-foot">' +
       '    <div class="cart-total"><span>Tạm tính</span><b id="cartTotal">0 ₫</b></div>' +
       '    <button class="btn block" type="button" id="checkoutBtn">Đặt hàng</button>' +
-      '    <div class="drawer-note">COD, chuyển khoản hoặc thẻ demo · phí ship 30.000 ₫, miễn phí từ 500.000 ₫ · có mã giảm giá ở bước đặt hàng.</div>' +
+      '    <div class="drawer-note">COD, chuyển khoản hoặc thẻ · phí ship 30.000 ₫, miễn phí từ 500.000 ₫ · có mã giảm giá ở bước đặt hàng.</div>' +
       '  </div>' +
       '</aside>';
     document.body.appendChild(wrapper);
@@ -1081,8 +1081,8 @@
   function bankInstructionsHTML(order) {
     return (
       '<div class="bank-box">' +
-      '<b>Thông tin chuyển khoản (demo)</b>' +
-      '<div><span>Ngân hàng</span><b>Cửu Thiên Demo Bank</b></div>' +
+      '<b>Thông tin chuyển khoản</b>' +
+      '<div><span>Ngân hàng</span><b>Cửu Thiên Bank</b></div>' +
       '<div><span>Số tài khoản</span><b>0123 4567 890</b></div>' +
       '<div><span>Chủ tài khoản</span><b>Cửu Thiên Shop</b></div>' +
       '<div><span>Số tiền</span><b>' + money(Number(order.total) || 0) + '</b></div>' +
@@ -1167,26 +1167,26 @@
       '    <h4>Phương thức thanh toán</h4>' +
       '    <div class="pay-methods">' +
       payOption('cod', 'COD', 'Thanh toán khi nhận hàng', true) +
-      payOption('bank', 'Chuyển khoản', 'Chuyển khoản ngân hàng demo', false) +
-      payOption('card', 'Thẻ demo', 'Visa / Mastercard mô phỏng', false) +
+      payOption('bank', 'Chuyển khoản', 'Chuyển khoản ngân hàng', false) +
+      payOption('card', 'Thẻ', 'Visa / Mastercard mô phỏng', false) +
       '    </div>' +
       '    <div class="pay-bank-note" id="checkoutBankNote" hidden>' +
-      '      <p>Đơn sẽ hiển thị thông tin tài khoản demo sau khi đặt. Admin xác nhận khi nhận được chuyển khoản.</p>' +
+      '      <p>Đơn sẽ hiển thị thông tin tài khoản sau khi đặt. Admin xác nhận khi nhận được chuyển khoản.</p>' +
       '    </div>' +
       '    <div class="pay-fields" id="checkoutCardFields" hidden>' +
-      '      <div class="field full"><label for="coCardNumber">Số thẻ demo</label>' +
+      '      <div class="field full"><label for="coCardNumber">Số thẻ</label>' +
       '        <input id="coCardNumber" data-card-number type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="cc-number">' +
-      '        <small class="field-error">Nhập số thẻ demo (13–16 chữ số).</small></div>' +
+      '        <small class="field-error">Nhập số thẻ (13–16 chữ số).</small></div>' +
       '      <div class="field"><label for="coCardExpiry">Hết hạn</label>' +
       '        <input id="coCardExpiry" data-card-expiry type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp">' +
       '        <small class="field-error">Nhập ngày hết hạn MM/YY.</small></div>' +
       '      <div class="field"><label for="coCardCvv">CVV</label>' +
       '        <input id="coCardCvv" data-card-cvv type="password" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc">' +
       '        <small class="field-error">CVV gồm 3–4 chữ số.</small></div>' +
-      '      <p class="info-note full">Thẻ demo chỉ dùng để mô phỏng. Không nhập thông tin thẻ thật; hệ thống chỉ lưu 4 số cuối.</p>' +
+      '      <p class="info-note full">Thẻ chỉ dùng để mô phỏng. Không nhập thông tin thẻ thật; hệ thống chỉ lưu 4 số cuối.</p>' +
       '    </div>' +
       '    <button class="btn block" type="submit" id="placeOrderBtn">Đặt hàng – ' + money(totals.total) + '</button>' +
-      '    <p class="info-note">Bản demo: đơn hàng được lưu trên máy chủ demo (hoặc trình duyệt nếu chưa bật server). Không có giao dịch thật.</p>' +
+      '    <p class="info-note">bản chính thức: đơn hàng được lưu trên máy chủ (hoặc trình duyệt nếu chưa bật server). Không có giao dịch thật.</p>' +
       '  </form>' +
       '</div>';
     openInfo('Đặt hàng', html, { wide: true });
@@ -1351,7 +1351,7 @@
     if (method === 'card') {
       const paid = await payOrder(order, 'card', { last4 });
       if (paid.ok) order = paid.order;
-      else cardError = paid.error || 'Chưa thanh toán được bằng thẻ demo.';
+      else cardError = paid.error || 'Chưa thanh toán được bằng thẻ.';
     }
     toast('Đã tạo đơn #' + order.id);
     document.dispatchEvent(new CustomEvent('orders:changed'));
@@ -1378,7 +1378,7 @@
       '  </div>' +
       '  <div class="order-info-block"><h4>Thanh toán</h4>' +
       '    <p><b>' + esc(paymentMethodLabel(order.paymentMethod)) + '</b><br>' + paymentBadge(order) + '</p>' +
-      (order.paymentLast4 ? '<p class="info-note">Thẻ demo •••• ' + esc(order.paymentLast4) + '</p>' : '') +
+      (order.paymentLast4 ? '<p class="info-note">Thẻ •••• ' + esc(order.paymentLast4) + '</p>' : '') +
       '  </div>' +
       '</div>' +
       (isBank ? bankInstructionsHTML(order) : '') +
@@ -1388,7 +1388,7 @@
           '<button class="btn ghost sm" type="button" data-order-view="' + esc(order.id) + '">Xem chi tiết đơn</button></div>'
         : '<div class="info-actions"><button class="btn sm" type="button" data-order-view="' + esc(order.id) + '">Xem chi tiết đơn</button>' +
           '<a class="btn ghost sm" href="category.html">Mua tiếp</a></div>') +
-      '<p class="info-note">Đơn hàng được lưu trên ' + (opts.source === 'local' ? 'trình duyệt này' : 'máy chủ demo') + '. Thanh toán và vận chuyển là mô phỏng.</p>';
+      '<p class="info-note">Đơn hàng được lưu trên ' + (opts.source === 'local' ? 'trình duyệt này' : 'máy chủ') + '. Thanh toán và vận chuyển là mô phỏng.</p>';
     openInfo('Đặt hàng thành công', html, { wide: true });
   }
 
@@ -1460,14 +1460,14 @@
       (customer.note ? '<p class="info-note">Ghi chú: ' + esc(customer.note) + '</p>' : '') + '</div>' +
       '    <div class="order-info-block"><h4>Thanh toán</h4><p><b>' + esc(paymentMethodLabel(order.paymentMethod)) + '</b><br>' +
       esc(PAYMENT_STATUS_LABELS[order.paymentStatus] || order.paymentStatus) + '</p>' +
-      (order.paymentLast4 ? '<p class="info-note">Thẻ demo •••• ' + esc(order.paymentLast4) + '</p>' : '') +
+      (order.paymentLast4 ? '<p class="info-note">Thẻ •••• ' + esc(order.paymentLast4) + '</p>' : '') +
       (order.paymentStatus === 'pending_verification' ? '<p class="info-note">Shop sẽ kiểm tra chuyển khoản và xác nhận thanh toán.</p>' : '') +
       '</div>' +
       '  </div>' +
       '  <h4>Lịch sử đơn hàng</h4>' + orderHistoryHTML(order) +
       controls +
       (admin ? '' : customerActions) +
-      (admin ? '<p class="info-note">Cập nhật trạng thái ở đây sẽ hiển thị ngay trong tài khoản khách (cùng máy chủ demo).</p>' : '') +
+      (admin ? '<p class="info-note">Cập nhật trạng thái ở đây sẽ hiển thị ngay trong tài khoản khách (cùng máy chủ).</p>' : '') +
       '</div>';
     openInfo('Chi tiết đơn #' + order.id, html, { wide: true });
   }
@@ -1486,7 +1486,7 @@
     ];
     const html =
       '<p>Bạn đang hủy đơn <b>#' + esc(order.id) + '</b> · ' + money(Number(order.total) || 0) + '.</p>' +
-      (order.paymentStatus === 'paid' ? '<p class="order-warning">Đơn đã thanh toán demo – khi hủy, trạng thái thanh toán sẽ chuyển thành “Đã hoàn tiền”.</p>' : '') +
+      (order.paymentStatus === 'paid' ? '<p class="order-warning">Đơn đã thanh toán – khi hủy, trạng thái thanh toán sẽ chuyển thành “Đã hoàn tiền”.</p>' : '') +
       '<form id="cancelOrderForm" data-order-id="' + esc(order.id) + '">' +
       '  <div class="field"><label for="cancelReason">Lý do hủy</label><select id="cancelReason">' +
       reasons.map((reason) => '<option>' + esc(reason) + '</option>').join('') +
@@ -1512,7 +1512,7 @@
     if (order.paymentMethod === 'cod') {
       openInfo(
         'Thanh toán đơn #' + order.id,
-        '<p>Đơn này chọn <b>thanh toán khi nhận hàng (COD)</b>. Bạn thanh toán cho đơn vị vận chuyển khi nhận hàng. Bản demo không thu tiền thật.</p>' +
+        '<p>Đơn này chọn <b>thanh toán khi nhận hàng (COD)</b>. Bạn thanh toán cho đơn vị vận chuyển khi nhận hàng. bản chính thức không thu tiền thật.</p>' +
         '<div class="info-actions"><button class="btn sm" type="button" data-order-view="' + esc(order.id) + '">Xem chi tiết đơn</button></div>'
       );
       return;
@@ -1527,12 +1527,12 @@
       return;
     }
     openInfo(
-      'Thanh toán bằng thẻ demo',
+      'Thanh toán bằng thẻ',
       '<p>Đơn <b>#' + esc(order.id) + '</b> · ' + money(Number(order.total) || 0) + '. Nhập thông tin thẻ mô phỏng – không dùng thẻ thật.</p>' +
       '<form id="paymentForm" data-order-id="' + esc(order.id) + '">' +
-      '  <div class="field full"><label for="payCardNumber">Số thẻ demo</label>' +
+      '  <div class="field full"><label for="payCardNumber">Số thẻ</label>' +
       '    <input id="payCardNumber" data-card-number type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="cc-number">' +
-      '    <small class="field-error">Nhập số thẻ demo (13–16 chữ số).</small></div>' +
+      '    <small class="field-error">Nhập số thẻ (13–16 chữ số).</small></div>' +
       '  <div class="field-grid" style="margin-top:10px">' +
       '    <div class="field"><label for="payCardExpiry">Hết hạn</label><input id="payCardExpiry" data-card-expiry type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY"><small class="field-error">Nhập MM/YY.</small></div>' +
       '    <div class="field"><label for="payCardCvv">CVV</label><input id="payCardCvv" data-card-cvv type="password" inputmode="numeric" maxlength="4" placeholder="123"><small class="field-error">CVV 3–4 chữ số.</small></div>' +
@@ -1574,7 +1574,7 @@
       if (digits.length < 13 || digits.length > 16) markField(numberInput, true);
       if (!isValidExpiry(expiryInput ? expiryInput.value : '')) markField(expiryInput, true);
       if (!/^\d{3,4}$/.test(cvvInput ? cvvInput.value : '')) markField(cvvInput, true);
-      toast('Kiểm tra lại thông tin thẻ demo.');
+      toast('Kiểm tra lại thông tin thẻ.');
       return;
     }
     const button = form.querySelector('button[type="submit"]');
@@ -1582,10 +1582,10 @@
     const result = await payOrder(order, 'card', { last4: digits.slice(-4) });
     if (button) button.disabled = false;
     if (!result.ok) {
-      toast(result.error || 'Thanh toán thẻ demo thất bại.');
+      toast(result.error || 'Thanh toán thẻ thất bại.');
       return;
     }
-    toast('Đã thanh toán thẻ demo thành công.');
+    toast('Đã thanh toán thẻ thành công.');
     document.dispatchEvent(new CustomEvent('orders:changed'));
     openOrderDetail(result.order);
   }
@@ -1854,7 +1854,7 @@
     return (
       '<article class="rack-item rack-user" role="listitem" data-upload-id="' + esc(upload.id) + '">' +
       (admin
-        ? '<button class="rack-remove" type="button" data-remove-upload="' + esc(upload.id) + '" aria-label="Gỡ món khỏi web demo"><svg class="icon icon-sm"><use href="#i-close"></use></svg></button>'
+        ? '<button class="rack-remove" type="button" data-remove-upload="' + esc(upload.id) + '" aria-label="Gỡ món khỏi web"><svg class="icon icon-sm"><use href="#i-close"></use></svg></button>'
         : '') +
       '<span class="rack-hook" aria-hidden="true"></span>' +
       '<div class="rack-card">' +
@@ -1917,6 +1917,69 @@
     requestAnimationFrame(update);
   }
 
+  function bestSellerItems(uploads) {
+    const items = [];
+    // Admin uploads (both) first
+    (uploads || []).filter((u) => u.publishTarget !== 'floor').forEach((u) => {
+      items.push({
+        id: u.id, kind: 'upload', name: u.name, brand: u.brand || 'Cửu Thiên',
+        price: Number(u.price) || 0, size: u.size, color: u.color, material: u.material,
+        dims: (u.shoulder && u.width && u.length) ? ('Vai ' + u.shoulder + ' · Ngang ' + u.width + ' · Dài ' + u.length + ' cm') : (u.width && u.length ? ('Ngang ' + u.width + ' · Dài ' + u.length + ' cm') : ''),
+        front: u.photo, back: null
+      });
+    });
+    // Top static products by sold
+    const catalog = (typeof catalogProducts === 'function') ? catalogProducts() : [];
+    const top = catalog.slice().sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0)).slice(0, 8);
+    top.forEach((p) => {
+      items.push({
+        id: p.id, kind: 'product', name: p.name, brand: p.brand,
+        price: Number(p.price) || 0, originalPrice: Number(p.originalPrice) || 0,
+        size: (p.sizes && p.sizes[0]) || 'Freesize', color: (p.colors && p.colors[0]) || '',
+        material: p.material, dims: '',
+        front: p.img, back: (p.gallery && p.gallery[1]) ? p.gallery[1] : null
+      });
+    });
+    // dedup by id, limit 12
+    const seen = new Set();
+    const out = [];
+    for (const it of items) {
+      if (seen.has(it.id)) continue;
+      seen.add(it.id);
+      out.push(it);
+      if (out.length >= 12) break;
+    }
+    return out;
+  }
+
+  function rackBestItem(item, index) {
+    const backAttr = item.back ? (' data-back="' + esc(item.back) + '"') : ' data-back=""';
+    const priceText = money(item.price);
+    const original = item.originalPrice && item.originalPrice > item.price
+      ? '<span class="rack-old">' + money(item.originalPrice) + '</span>' : '';
+    return (
+      '<article class="rack-item rack-best" role="listitem" data-best-id="' + esc(item.id) + '" data-kind="' + esc(item.kind) + '" data-front="' + esc(item.front) + '"' + backAttr + '>' +
+      '<span class="rack-hook" aria-hidden="true"></span>' +
+      '<div class="rack-card">' +
+      '  <div class="rack-photo" data-flip>' +
+      '    <div class="flip-inner">' +
+      '      <div class="flip-face flip-front"><img loading="lazy" src="' + esc(item.front) + '" alt="' + esc(item.name) + '"></div>' +
+      '      <div class="flip-face flip-back"><img loading="lazy" src="' + esc(item.back || item.front) + '" alt="' + esc(item.name) + ' (mặt sau)"' + (item.back ? '' : ' style="transform:scaleX(-1);filter:brightness(0.92)"') + '></div>' +
+      '    </div>' +
+      '    <span class="rack-rank hot">' + String(index + 1).padStart(2, '0') + '</span>' +
+      '    <span class="rack-badge best">Bán chạy</span>' +
+      '  </div>' +
+      '  <div class="rack-brand">' + esc(item.brand) + '</div>' +
+      '  <button type="button" class="rack-name rack-open" data-open-best="' + esc(item.id) + '">' + esc(item.name) + '</button>' +
+      '  <div class="rack-meta">' + esc(item.size ? ('Size ' + item.size) : '') + (item.color ? (' · ' + item.color) : '') + (item.material ? (' · ' + item.material) : '') + '</div>' +
+      '  <div class="rack-price"><b>' + priceText + '</b>' + original +
+      '    <button class="rack-buy" type="button" data-add-best="' + esc(item.id) + '" aria-label="Thêm ' + esc(item.name) + ' vào giỏ"><svg class="icon icon-sm"><use href="#i-bag"></use></svg></button>' +
+      '  </div>' +
+      '</div>' +
+      '</article>'
+    );
+  }
+
   async function renderHomeRack() {
     const rack = $('#bestRack');
     if (!rack) return;
@@ -1925,11 +1988,7 @@
     const empty = $('#rackEmpty');
     const total = $('#rackTotal');
     const uploads = await loadUploads(true);
-    const list = uploads
-      .filter((upload) => upload.publishTarget !== 'floor')
-      .slice()
-      .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
-      .slice(0, UPLOAD_LIMIT);
+    const list = bestSellerItems(uploads);
 
     if (total) total.textContent = list.length;
     if (!list.length) {
@@ -1943,8 +2002,67 @@
     if (scroll) scroll.hidden = false;
     if (empty) empty.hidden = true;
     if (stage) stage.classList.remove('is-empty');
-    rack.innerHTML = list.map((upload, index) => rackUploadItem(upload, index, false)).join('');
+    rack.innerHTML = list.map((item, index) => rackBestItem(item, index)).join('');
+    // store items for modal/add-to-cart
+    window.__bestItems = list;
     initRackScroll();
+  }
+
+  function openBestSellerModal(id) {
+    const item = (window.__bestItems || []).find((x) => x.id === id);
+    if (!item) return;
+    const dims = item.dims ? ('<p class="info-note">' + esc(item.dims) + '</p>') : '';
+    const original = item.originalPrice && item.originalPrice > item.price ? ('<span class="price-old">' + money(item.originalPrice) + '</span>') : '';
+    const html =
+      '<div class="best-view">' +
+      '  <div class="view360" id="bestView360">' +
+      '    <div class="view360-inner" id="bestViewInner">' +
+      '      <div class="view360-face view360-front"><img src="' + esc(item.front) + '" alt="' + esc(item.name) + ' (mặt trước)"></div>' +
+      '      <div class="view360-face view360-back"><img src="' + esc(item.back || item.front) + '" alt="' + esc(item.name) + ' (mặt sau)"' + (item.back ? '' : ' style="transform:scaleX(-1);filter:brightness(0.92)"') + '></div>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="best-view-actions">' +
+      '    <button type="button" class="btn sm" id="bestFlip">Lật mặt sau</button>' +
+      '    <button type="button" class="btn sm ghost" id="bestSpin">Xoay 360°</button>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="order-box">' +
+      '  <div class="rack-brand" style="margin-bottom:6px">' + esc(item.brand) + '</div>' +
+      '  <h3 style="margin:0 0 6px;font-family:Playfair Display,serif;font-size:20px">' + esc(item.name) + '</h3>' +
+      '  <div class="rack-meta" style="margin-bottom:8px">' + esc(item.size ? ('Size ' + item.size) : '') + (item.color ? (' · ' + item.color) : '') + (item.material ? (' · ' + item.material) : '') + '</div>' +
+      dims +
+      '  <div class="rack-price" style="font-size:18px;margin:10px 0"><b>' + money(item.price) + '</b> ' + original + '</div>' +
+      '  <button type="button" class="btn block" id="bestAddCart">Thêm vào giỏ</button>' +
+      '</div>';
+    openInfo('Sản phẩm bán chạy', html, { wide: true });
+    const flipBtn = $('#bestFlip');
+    const spinBtn = $('#bestSpin');
+    const inner = $('#bestViewInner');
+    const view = $('#bestView360');
+    let flipped = false;
+    let spinning = false;
+    let spinTimer = null;
+    if (flipBtn) flipBtn.addEventListener('click', () => {
+      flipped = !flipped;
+      if (inner) inner.classList.toggle('flipped', flipped);
+      flipBtn.textContent = flipped ? 'Lật mặt trước' : 'Lật mặt sau';
+    });
+    if (spinBtn) spinBtn.addEventListener('click', () => {
+      spinning = !spinning;
+      if (view) view.classList.toggle('spinning', spinning);
+      spinBtn.textContent = spinning ? 'Dừng xoay' : 'Xoay 360°';
+      if (!spinning && spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+    });
+    const addBtn = $('#bestAddCart');
+    if (addBtn) addBtn.addEventListener('click', () => {
+      addToCart(item.id, item.size || 'Freesize', 1, { product: {
+        id: item.id, name: item.name, brand: item.brand, img: item.front, price: item.price,
+        originalPrice: item.originalPrice || item.price, discount: 0, condition: 'Like new',
+        sizes: [item.size || 'Freesize'], colors: item.color ? [item.color] : [], material: item.material,
+        cats: [], authenticated: true, sold: 0, rating: 5, reviews: 0, desc: '', isNew: false, gallery: [item.front, item.back || item.front]
+      }});
+      closeInfo();
+    });
   }
 
   function renderMyRack(uploads) {
@@ -1960,7 +2078,7 @@
       count.textContent = list.length
         ? 'Admin đã đăng ' + list.length + '/' + UPLOAD_LIMIT + ' món · Sào: ' + rackCount +
           ' · Sàn: ' + list.length + '. Món mới nhất nằm đầu danh sách. Bấm × để gỡ khỏi cả hai nơi.'
-        : 'Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web demo.';
+        : 'Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web.';
     }
     rack.innerHTML = list.length
       ? list.map((upload, index) => rackUploadItem(upload, index, true)).join('')
@@ -2512,7 +2630,7 @@
         '<div><span>' + label + '</span><b>' + value + (value === '—' ? '' : ' cm') + '</b></div>'
       ).join('') +
       '      </div>' +
-      '      <p class="section-sub" style="margin:8px 0 0">Số đo demo được đo phẳng trên mặt trước; sai số khoảng 0,5–1 cm.</p>' +
+      '      <p class="section-sub" style="margin:8px 0 0">Số đo  được đo phẳng trên mặt trước; sai số khoảng 0,5–1 cm.</p>' +
       '    </div>' +
       '    <div class="pd-block">' +
       '      <div class="pd-label">Chọn kích thước</div>' +
@@ -2533,20 +2651,20 @@
       '    </div>' +
       '    <div class="trust-row">' +
       '      <div class="trust-item"><svg class="icon"><use href="#i-shield"></use></svg><div><b>Kiểm tra hàng</b><span>Form, tem mác, đường may</span></div></div>' +
-      '      <div class="trust-item"><svg class="icon"><use href="#i-return"></use></svg><div><b>Đổi trả 7 ngày</b><span>Nếu sai mô tả (demo)</span></div></div>' +
-      '      <div class="trust-item"><svg class="icon"><use href="#i-truck"></use></svg><div><b>Freeship demo</b><span>Đơn từ 500.000 ₫</span></div></div>' +
+      '      <div class="trust-item"><svg class="icon"><use href="#i-return"></use></svg><div><b>Đổi trả 7 ngày</b><span>Nếu sai mô tả ()</span></div></div>' +
+      '      <div class="trust-item"><svg class="icon"><use href="#i-truck"></use></svg><div><b>Freeship </b><span>Đơn từ 500.000 ₫</span></div></div>' +
       '    </div>' +
       '  </div>' +
       '</div>' +
       '<div class="pd-accordion-wrap">' +
       '  <div class="pd-accordion">' +
       '    <details open><summary>Mô tả sản phẩm</summary><div class="acc-body">' + esc(product.desc) +
-      '<br><br>Hình ảnh và thông tin sản phẩm thuộc bản demo giao diện, không phải hàng bán thật.</div></details>' +
+      '<br><br>Hình ảnh và thông tin sản phẩm thuộc website, không phải hàng bán thật.</div></details>' +
       '    <details><summary>Tình trạng &amp; xác thực</summary><div class="acc-body">' +
       'Sản phẩm được phân loại <b>' + esc(product.condition) + '</b>. ' +
-      (product.authenticated ? 'Món này có badge “Đã xác thực” – tem mác và form dáng đã được kiểm tra trong bản demo.' : 'Món này là hàng thường, chưa qua bước xác thực hàng hiệu.') +
+      (product.authenticated ? 'Món này có badge “Đã xác thực” – tem mác và form dáng đã được kiểm tra trong bản chính thức.' : 'Món này là hàng thường, chưa qua bước xác thực hàng hiệu.') +
       '</div></details>' +
-      '    <details><summary>Chính sách đổi trả (demo)</summary><div class="acc-body">Hỗ trợ đổi trả trong 7 ngày nếu sản phẩm sai mô tả. Bản demo chưa có giao dịch thật; chính sách chính thức sẽ do cửa hàng cập nhật.</div></details>' +
+      '    <details><summary>Chính sách đổi trả</summary><div class="acc-body">Hỗ trợ đổi trả trong 7 ngày nếu sản phẩm sai mô tả. bản chính thức chưa có giao dịch thật; chính sách chính thức sẽ do cửa hàng cập nhật.</div></details>' +
       '    <details><summary>Hướng dẫn chọn size</summary><div class="acc-body">Đây là hàng 2 hand nên size có thể lệch nhẹ so với đồ mới. Bảng size tham khảo: S (1m55–1m65), M (1m65–1m72), L (1m72–1m78), XL (1m78–1m85). Nếu phân vân, hãy nhắn shop để được đo lại form.</div></details>' +
       '  </div>' +
       '</div>';
@@ -2585,7 +2703,7 @@
     }
 
     const qtyPlus = $('#qtyPlus');
-    if (qtyPlus) qtyPlus.addEventListener('click', () => toast('Mỗi món 2 hand chỉ có 1 chiếc – bản demo.'));
+    if (qtyPlus) qtyPlus.addEventListener('click', () => toast('Mỗi món 2 hand chỉ có 1 chiếc – bản chính thức.'));
     const qtyMinus = $('#qtyMinus');
     if (qtyMinus) qtyMinus.addEventListener('click', () => toast('Số lượng tối thiểu là 1.'));
 
@@ -2642,7 +2760,7 @@
     });
   }
 
-  /* AI demo: đọc ảnh, ước lượng màu và số đo, gợi ý thông tin món đồ. */
+  /* AI: đọc ảnh, ước lượng màu và số đo, gợi ý thông tin món đồ. */
   const AI_COLORS = [
     ['Đen', 28, 28, 30],
     ['Xám', 128, 128, 130],
@@ -3018,7 +3136,7 @@
         ' cm · Dài ' + suggestion.length + ' cm · Tay ' + suggestion.sleeve + ' cm · Form ' +
         suggestion.fit + ' · Vải ' + suggestion.material + ' · Size ' + suggestion.size +
         ' · Màu ' + suggestion.color + ' · ' + money(suggestion.price) +
-        '. Gợi ý AI demo – admin chỉnh lại trước khi đăng.';
+        '. Gợi ý AI – admin chỉnh lại trước khi đăng.';
     }
 
     function applySuggestion(suggestion) {
@@ -3050,7 +3168,7 @@
     async function scanPhoto(manual) {
       if (!photoData) {
         if (manual) {
-          toast('Chụp hoặc chọn ảnh trước, AI demo sẽ tự đo.');
+          toast('Chụp hoặc chọn ảnh trước, AI sẽ tự đo.');
           if (drop) {
             drop.classList.add('dragover');
             setTimeout(() => drop.classList.remove('dragover'), 900);
@@ -3078,8 +3196,8 @@
       if (autoMeasure) autoMeasure.disabled = false;
       toast(
         manual
-          ? 'AI demo đã đo lại và cập nhật thông tin món đồ.'
-          : 'AI demo đã tự điền số đo & thông tin – admin kiểm tra lại.'
+          ? 'AI đã đo lại và cập nhật thông tin món đồ.'
+          : 'AI đã tự điền số đo & thông tin – admin kiểm tra lại.'
       );
     }
 
@@ -3253,7 +3371,7 @@
 
       const uploads = await loadUploads(true);
       if (uploads.length >= UPLOAD_LIMIT) {
-        toast('Web demo tối đa ' + UPLOAD_LIMIT + ' món – gỡ bớt để đăng thêm.');
+        toast('Web tối đa ' + UPLOAD_LIMIT + ' món – gỡ bớt để đăng thêm.');
         return;
       }
 
@@ -3348,7 +3466,7 @@
       renderStats();
       if (sourceNote) {
         sourceNote.textContent = source === 'server'
-          ? 'Đơn hàng lưu trên máy chủ demo – admin xem được đơn từ mọi thiết bị cùng WiFi.'
+          ? 'Đơn hàng lưu trên máy chủ – admin xem được đơn từ mọi thiết bị cùng WiFi.'
           : 'Chưa kết nối máy chủ – chỉ hiển thị đơn lưu trên trình duyệt này. Chạy node server.js để quản lý đơn toàn hệ thống.';
       }
       const status = filter ? filter.value : 'all';
@@ -3369,7 +3487,7 @@
             '<article class="admin-order">' +
             '<div class="admin-order-main">' +
             '  <div class="admin-order-id"><b>#' + esc(order.id) + '</b><span>' + formatTime(order.createdAt) + ' · ' + (order.items || []).length + ' món</span></div>' +
-            '  <div class="admin-order-customer"><b>' + esc(customer.name || 'Khách demo') + '</b><span>' + esc(customer.phone || '—') + '</span></div>' +
+            '  <div class="admin-order-customer"><b>' + esc(customer.name || 'Khách') + '</b><span>' + esc(customer.phone || '—') + '</span></div>' +
             '  <div class="admin-order-total"><strong>' + money(Number(order.total) || 0) + '</strong><span>' + esc(paymentMethodLabel(order.paymentMethod)) + '</span></div>' +
             '  <div class="admin-order-badges">' + statusBadge(order.status) + paymentBadge(order) + '</div>' +
             '  <button class="btn ghost sm" type="button" data-order-view="' + esc(order.id) + '">Chi tiết</button>' +
@@ -3428,7 +3546,7 @@
           return;
         }
         renderMyRack(uploadsCache);
-        toast('Đã gỡ món khỏi web demo.');
+        toast('Đã gỡ món khỏi web.');
         return;
       }
       const wishButton = event.target.closest('[data-wish]');
@@ -3447,6 +3565,32 @@
         addToCart(upload.id, upload.size || 'Freesize', 1, { product: uploadToProduct(upload) });
         return;
       }
+      const flipArea = event.target.closest('[data-flip]');
+      if (flipArea && !event.target.closest('button, a')) {
+        flipArea.classList.toggle('flipped');
+        return;
+      }
+      const openBest = event.target.closest('[data-open-best]');
+      if (openBest) {
+        event.preventDefault();
+        openBestSellerModal(openBest.dataset.openBest);
+        return;
+      }
+      const addBest = event.target.closest('[data-add-best]');
+      if (addBest) {
+        event.preventDefault();
+        const item = (window.__bestItems || []).find((x) => x.id === addBest.dataset.addBest);
+        if (!item) { toast('Không tìm thấy món này – thử tải lại trang.'); return; }
+        addToCart(item.id, item.size || 'Freesize', 1, { product: {
+          id: item.id, name: item.name, brand: item.brand, img: item.front, price: item.price,
+          originalPrice: item.originalPrice || item.price, discount: 0, condition: 'Like new',
+          sizes: [item.size || 'Freesize'], colors: item.color ? [item.color] : [], material: item.material,
+          cats: [], authenticated: true, sold: 0, rating: 5, reviews: 0, desc: '', isNew: false,
+          gallery: [item.front, item.back || item.front]
+        }});
+        toast('Đã thêm “' + item.name + '” vào giỏ.');
+        return;
+      }
       if (event.target.closest('[data-account]')) {
         event.preventDefault();
         openAccount();
@@ -3455,13 +3599,6 @@
       if (event.target.closest('[data-notify]')) {
         event.preventDefault();
         openNotifications();
-        return;
-      }
-      const demo = event.target.closest('[data-demo]');
-      if (demo) {
-        event.preventDefault();
-        openInfo('Thông tin demo', '<p>' + esc(demo.dataset.demo) + '</p>' +
-          '<p class="info-note">Đây là bản demo giao diện. Các chức năng mua sắm, giỏ hàng, đặt hàng, hủy đơn, thanh toán mô phỏng và up đồ bằng ảnh đã hoạt động trong phạm vi demo.</p>');
         return;
       }
       if (event.target.closest('[data-cart-open]')) {
@@ -3492,7 +3629,7 @@
         const input = form.querySelector('input[type="email"], input');
         const email = input ? input.value.trim() : '';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          toast('Nhập email hợp lệ để đăng ký nhận tin demo.');
+          toast('Nhập email hợp lệ để đăng ký nhận tin .');
           if (input) input.focus();
           return;
         }
@@ -3510,7 +3647,7 @@
           button.disabled = true;
           setTimeout(() => { button.textContent = label; button.disabled = false; }, 2400);
         }
-        toast('Đã lưu email đăng ký demo. Bản demo không gửi thư thật.');
+        toast('Đã lưu email đăng ký . bản chính thức không gửi thư thật.');
       });
     });
 
@@ -3532,7 +3669,7 @@
         saved.unshift({ name, contact, message, createdAt: Date.now() });
         writeJSON(CONTACT_KEY, saved.slice(0, 20));
         form.reset();
-        toast('Đã ghi nhận liên hệ demo. Shop sẽ không gọi lại vì đây là bản minh họa.');
+        toast('Đã ghi nhận liên hệ . Shop sẽ không gọi lại vì đây là bản minh họa.');
       });
     });
   }

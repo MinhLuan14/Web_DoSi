@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0c0a">
-  <meta name="description" content="Khu admin up đồ bằng ảnh – AI demo tự đo chiều ngang, chiều dài và điền thông tin món đồ. Bản demo của Cửu Thiên Shop.">
+  <meta name="description" content="Khu admin up đồ bằng ảnh – AI tự đo chiều ngang, chiều dài và điền thông tin món đồ. bản chính thức của Cửu Thiên Shop.">
   <title>Admin up đồ bằng ảnh – tự đo &amp; đăng lên web | Cửu Thiên Shop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cuu-thien-theme.css">
@@ -100,7 +100,7 @@
         <div class="up-hero-copy">
           <div class="kicker">Khu vực admin • Cửu Thiên Shop</div>
           <h1>Chụp ảnh – tự đo &amp; đăng lên web</h1>
-          <p>Dành cho admin: chụp ảnh món đồ, AI demo tự ước lượng chiều ngang – chiều dài và điền thông tin gợi ý. Admin chỉnh lại nếu cần rồi đăng lên web.</p>
+          <p>Dành cho admin: chụp ảnh món đồ, AI tự ước lượng chiều ngang – chiều dài và điền thông tin gợi ý. Admin chỉnh lại nếu cần rồi đăng lên web.</p>
           <div class="up-steps">
             <span><b>1</b> Chụp ảnh</span>
             <span><b>2</b> AI tự đo</span>
@@ -135,7 +135,7 @@
             </button>
             <div class="scan-overlay" id="scanOverlay" hidden>
               <span class="scan-line"></span>
-              <span class="scan-text"><svg class="icon icon-sm"><use href="#i-spark"></use></svg> AI demo đang đo &amp; nhận diện…</span>
+              <span class="scan-text"><svg class="icon icon-sm"><use href="#i-spark"></use></svg> AI đang đo &amp; nhận diện…</span>
             </div>
           </div>
           <input type="file" id="photoCamera" accept="image/*" capture="environment" hidden>
@@ -143,12 +143,12 @@
           <div class="photo-actions">
             <label class="btn ghost sm" for="photoCamera"><svg class="icon icon-sm"><use href="#i-camera"></use></svg> Chụp ảnh</label>
             <label class="btn ghost sm" for="photoLibrary"><svg class="icon icon-sm"><use href="#i-upload"></use></svg> Chọn ảnh có sẵn</label>
-            <span class="photo-note">Ảnh được nén ngay trên máy trước khi gửi lên máy chủ demo.</span>
+            <span class="photo-note">Ảnh được nén ngay trên máy trước khi gửi lên máy chủ.</span>
           </div>
           <small class="field-error" id="photoError">Vui lòng chụp hoặc chọn ảnh món đồ.</small>
           <div class="auto-note">
             <svg class="icon icon-sm"><use href="#i-spark"></use></svg>
-            <span>Chụp ảnh xong, AI demo tự đo vai – ngang – dài – tay và điền tên, màu, size, form, chất liệu, giá gợi ý. Admin chỉnh lại trước khi đăng.</span>
+            <span>Chụp ảnh xong, AI tự đo vai – ngang – dài – tay và điền tên, màu, size, form, chất liệu, giá gợi ý. Admin chỉnh lại trước khi đăng.</span>
           </div>
 
           <div class="form-divider"></div>
@@ -306,7 +306,7 @@
               </figure>
             </div>
             <div class="ai-status" id="aiStatus" hidden>
-              <span class="ai-badge">AI demo</span>
+              <span class="ai-badge">AI</span>
               <p id="aiStatusText"></p>
             </div>
           </div>
@@ -320,7 +320,7 @@
             <button class="btn" type="submit" id="uploadSubmit">
               <svg class="icon icon-sm"><use href="#i-upload"></use></svg> Duyệt &amp; đăng lên web
             </button>
-            <p>Bản demo: món admin up được lưu trên máy chủ demo để mọi thiết bị cùng WiFi xem chung. Khi mở file trực tiếp, dữ liệu chỉ lưu trong trình duyệt này.</p>
+            <p>Món admin up được lưu trên máy chủ để mọi thiết bị cùng WiFi xem chung. Khi mở file trực tiếp, dữ liệu chỉ lưu trong trình duyệt này.</p>
           </div>
         </form>
 
@@ -346,7 +346,7 @@
             <ul class="tip-list">
               <li>Chụp trên nền trơn, đủ sáng, không dùng flash.</li>
               <li>Chụp thẳng mặt trước để thấy rõ form dáng.</li>
-              <li>Giữ món đồ nằm gọn trong khung để AI demo ước lượng tốt hơn.</li>
+              <li>Giữ món đồ nằm gọn trong khung để AI ước lượng tốt hơn.</li>
               <li>Kiểm tra lại số đo AI gợi ý trước khi đăng.</li>
             </ul>
           </div>
@@ -361,7 +361,7 @@
             <div>
               <div class="rack-kicker">Admin • Đăng lên web</div>
               <h2>Món admin vừa up bằng ảnh</h2>
-              <p id="myRackCount">Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web demo.</p>
+              <p id="myRackCount">Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web.</p>
             </div>
             <div class="rack-head-actions">
               <a class="btn ghost sm" href="index.html#sao-do">Xem sào trên trang chủ</a>
@@ -372,7 +372,7 @@
             <div class="rack" id="myRack"></div>
           </div>
           <div class="rack-foot">
-            <span id="storageNote"><svg class="icon"><use href="#i-camera"></use></svg> Ảnh và thông tin lưu trên máy chủ demo – mọi thiết bị cùng WiFi xem được.</span>
+            <span id="storageNote"><svg class="icon"><use href="#i-camera"></use></svg> Ảnh và thông tin lưu trên máy chủ – mọi thiết bị cùng WiFi xem được.</span>
             <span>Tối đa 20 món · Sào chỉ hiện món chọn “Sào + Sàn”.</span>
           </div>
         </div>
@@ -386,7 +386,7 @@
             <div>
               <div class="rack-kicker">Admin • Bán hàng</div>
               <h2>Quản lý đơn hàng</h2>
-              <p id="adminOrderSource">Đơn hàng lưu trên máy chủ demo – admin xem được đơn từ mọi thiết bị cùng WiFi.</p>
+              <p id="adminOrderSource">Đơn hàng lưu trên máy chủ – admin xem được đơn từ mọi thiết bị cùng WiFi.</p>
             </div>
             <div class="admin-orders-actions">
               <select id="adminOrderFilter" aria-label="Lọc đơn theo trạng thái">
@@ -406,7 +406,7 @@
             <div><b id="adminStatOrders">0</b><span>Tổng đơn</span></div>
             <div><b id="adminStatPending">0</b><span>Chờ xác nhận</span></div>
             <div><b id="adminStatShipping">0</b><span>Đang giao</span></div>
-            <div><b id="adminStatRevenue">0 ₫</b><span>Đã thu (demo)</span></div>
+            <div><b id="adminStatRevenue">0 ₫</b><span>Đã thu</span></div>
           </div>
           <div class="admin-order-list" id="adminOrderList">
             <div class="admin-order-empty">
@@ -415,7 +415,7 @@
               <span>Đơn khách đặt trên web sẽ xuất hiện tại đây.</span>
             </div>
           </div>
-          <p class="info-note">Đơn COD: admin xác nhận đã thu tiền sau khi giao. Đơn chuyển khoản: admin kiểm tra và chuyển thanh toán sang “Đã thanh toán”. Thanh toán trong bản demo là mô phỏng.</p>
+          <p class="info-note">Đơn COD: admin xác nhận đã thu tiền sau khi giao. Đơn chuyển khoản: admin kiểm tra và chuyển thanh toán sang “Đã thanh toán”. Thanh toán trong bản chính thức là mô phỏng.</p>
         </div>
       </div>
     </section>
@@ -434,7 +434,7 @@
             <span class="footer-logo-shop" aria-hidden="true"><i></i><b>SHOP</b><i></i></span>
             <span class="footer-logo-tagline">Đơn giản nhưng đẳng cấp</span>
           </a>
-          <p class="footer-note">Cửu Thiên Shop – bản demo giao diện web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
+          <p class="footer-note">Cửu Thiên Shop – website web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
           <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Dữ liệu sản phẩm, giá và thương hiệu chỉ mang tính minh họa.</p>
           <div class="pay-row">
             <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">COD</span><span class="pay-chip">Chuyển khoản</span>
@@ -466,12 +466,12 @@
             <input type="email" placeholder="Email của bạn" aria-label="Email">
             <button class="btn sm" type="submit">Gửi</button>
           </form>
-          <p class="footer-note" style="margin-top:12px">Hotline demo: 0900 000 000<br>TP. Hồ Chí Minh</p>
+          <p class="footer-note" style="margin-top:12px">Hotline: 0900 000 000<br>TP. Hồ Chí Minh</p>
         </div>
       </div>
-      <div class="footer-disclaimer">Website demo giao diện – không phải cửa hàng thật. Mọi giao dịch, giá bán và thông tin xác thực đều là dữ liệu minh họa.</div>
+      
       <div class="footer-bottom">
-        <span>© 2026 Cửu Thiên Shop. Bản demo phục vụ review giao diện.</span>
+        <span>© 2026 Cửu Thiên Shop. All rights reserved.</span>
       </div>
     </div>
   </footer>
