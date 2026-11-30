@@ -5,8 +5,10 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
 - Hoặc terminal: node server.js
 - Mở trình duyệt: http://localhost:5500
 
-2. TRANG CHÍNH
-- Trang chủ: banner, sản phẩm bán chạy, danh mục, hàng hiệu.
+2. TRANG KHÁCH HÀNG
+- Trang chủ: banner, “Hàng đẹp mỗi ngày”, danh mục, hãng hiệu.
+- “Hàng đẹp mỗi ngày”: dãy đồ treo sản phẩm. Kéo ngang để xem thêm, chạm vào một món để mở khung ngắm cận cảnh.
+- Trong khung cận cảnh: xem mã, giá, chất liệu, size; thêm vào giỏ, mở trang chi tiết, chuyển món trước/sau. Đóng bằng nút X hoặc phím Esc.
 - Danh mục: lọc theo loại, size, tình trạng, giá, thương hiệu.
 - Chi tiết sản phẩm: ảnh, số đo, thêm giỏ.
 - Thông tin: giới thiệu, style, chính sách.
@@ -14,30 +16,55 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
 3. MÃ GIẢM GIÁ
 - SAVE10, NEWBIE, FREESHIP, Cửu Thiên 10.
 
-4. ADMIN
-- Mở dang-ban.html.
-- Chụp/chọn ảnh, AI gợi ý số đo & thông tin, chỉnh lại, đăng.
-- Chọn "Sào đồ + Sàn" hoặc "Chỉ sàn".
-- Quản lý đơn hàng ở cuối trang admin.
+4. KHU QUẢN TRỊ
+- Khách hàng vào bằng biểu tượng ổ khóa nhỏ ở góc dưới bên phải trang.
+- Hoặc mở trực tiếp http://localhost:5500/dang-ban.html – hệ thống tự chuyển đến trang đăng nhập.
+- Tài khoản mặc định:
+  + Tên đăng nhập: admin
+  + Mật khẩu: cuuthien2026
+- Đổi bằng biến môi trường trước khi chạy:
+  set ADMIN_USER=ten_moi
+  set ADMIN_PASSWORD=mat_khau_manh
+  set ADMIN_SECRET=chuoi_bi_mat_ngau_nhien
+  node server.js
+- Phiên đăng nhập giữ trong 12 giờ. Bấm “Đăng xuất” để thoát.
 
-5. THANH TOÁN
-- COD: admin xác nhận đã thu.
-- Chuyển khoản: admin kiểm tra và chuyển thanh toán sang "Đã thanh toán".
-- Thẻ: mô phỏng, chỉ lưu 4 số cuối.
+5. ĐĂNG SẢN PHẨM LẺ
+- Chụp/chọn ảnh, kiểm tra phần tự tách nền và gợi ý số đo.
+- Chỉnh tên, danh mục, tình trạng, thương hiệu, size, chất liệu, form, giá.
+- Chọn “Trang chủ + Danh mục” hoặc “Chỉ danh mục” rồi bấm duyệt đăng.
 
-6. DỮ LIỆU
-- Món admin đăng lưu trên máy chủ, thư mục uploads/.
-- Đơn hàng lưu trong store/orders.json.
-- Reset: đặt store/orders.json về [] và xóa ảnh trong uploads/.
+6. ĐĂNG CẢ LÔ
+- Chọn mã hàng theo khoảng giá:
+  A: 100.000 – 200.000 đ
+  B: 200.000 – 300.000 đ
+  C: 300.000 – 400.000 đ
+  D: 400.000 – 700.000 đ
+  E: 700.000 – 2.000.000 đ
+- Nhập một giá bán cho cả lô (giá tính cho từng món, không phải từng ảnh).
+- Chọn tối đa 100 ảnh; hệ thống tự tách nền, đặt nền kem và đổ bóng nhẹ.
+- Hệ thống tự tạo mã A-0001, A-0002… và đăng ngay; ảnh lỗi sẽ bị bỏ qua.
 
-7. CẤU TRÚC
--web-thoi-trang/
-  index.html, category.html, product.html, thong-tin.html, dang-ban.html
-  css/ (style.css, cuu-thien-theme.css)
-  js/app.js
-  data/products.js
-  assets/img/
-  uploads/, store/
-  server.js, KHOI_DONG.bat
+7. KHO & GIAO HÀNG
+- Khách đặt hàng: món được giữ (reserved) và tạm ẩn khỏi sàn.
+- Giao thành công: món chuyển “Đã bán” và ẩn vĩnh viễn.
+- Giao thất bại: món được trả lại sàn để bán tiếp; không cần nhập lý do.
+- Quản lý đơn ở cuối trang quản trị.
 
-Lưu ý: API admin không có đăng nhập thật – chỉ dùng nội bộ. Khi vận hành công khai, cần thêm xác thực.
+8. DỮ LIỆU
+- Sản phẩm đăng: uploads/uploads.json + ảnh trong uploads/.
+- Đơn hàng: store/orders.json.
+- Tồn kho / trạng thái món: store/inventory.json.
+- Reset: đặt uploads/uploads.json, store/orders.json về [] và store/inventory.json về {}, sau đó xóa ảnh trong uploads/ (giữ .gitkeep).
+
+9. CẤU TRÚC
+- index.html, category.html, product.html, thong-tin.html
+- admin-dang-nhap.html, dang-ban.html
+- css/ (style.css, cuu-thien-theme.css)
+- js/ (app.js, admin-login.js)
+- data/products.js
+- assets/img/
+- uploads/, store/
+- server.js, KHOI_DONG.bat
+
+Lưu ý: đổi mật khẩu và ADMIN_SECRET trước khi đưa website lên mạng. Khi vận hành quy mô lớn, nên thay JSON bằng database và thêm cổng thanh toán thật.

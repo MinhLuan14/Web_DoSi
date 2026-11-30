@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0c0a">
-  <meta name="description" content="Khu admin up đồ bằng ảnh – AI tự đo chiều ngang, chiều dài và điền thông tin món đồ. bản chính thức của Cửu Thiên Shop.">
-  <title>Admin up đồ bằng ảnh – tự đo &amp; đăng lên web | Cửu Thiên Shop</title>
+  <meta name="description" content="Khu vực quản trị Cửu Thiên Shop – đăng sản phẩm bằng ảnh, AI gợi ý số đo và thông tin món đồ.">
+  <title>Quản trị – Đăng sản phẩm | Cửu Thiên Shop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cuu-thien-theme.css">
 </head>
-<body>
+<body data-admin-page="true">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
@@ -53,9 +53,9 @@
         <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
       </form>
       <div class="header-actions">
-        <a class="up-btn" href="dang-ban.html" aria-label="Khu admin – up đồ bằng ảnh">
-          <svg class="icon"><use href="#i-camera"></use></svg><span>Admin up đồ</span>
-        </a>
+        <button class="up-btn" type="button" id="adminLogout" aria-label="Đăng xuất khỏi khu quản trị">
+          <svg class="icon"><use href="#i-user"></use></svg><span>Đăng xuất</span>
+        </button>
         <button class="icon-btn notify-btn" type="button" data-notify aria-label="Thông báo">
           <svg class="icon"><use href="#i-bell"></use></svg>
         </button>
@@ -82,7 +82,7 @@
         <a href="category.html?cat=quan">Quần</a>
         <a href="category.html?cat=ao">Áo</a>
         <a href="category.html?cat=brand">Hàng Hiệu</a>
-        <a href="index.html#sao-do">Sào đồ</a>
+        <a href="index.html#hang-dep">Hàng đẹp</a>
         <a href="#admin-orders">Đơn hàng</a>
         <a href="category.html?sort=new">Mới nhất</a>
         <a href="category.html?sort=discount" class="sale-link">Giá sốc</a>
@@ -93,14 +93,14 @@
   <main>
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Trang chủ</a><span>/</span><span>Admin – Up đồ bằng ảnh</span>
+        <a href="index.html">Trang chủ</a><span>/</span><span>Quản trị – Đăng sản phẩm</span>
       </nav>
 
       <section class="up-hero">
         <div class="up-hero-copy">
-          <div class="kicker">Khu vực admin • Cửu Thiên Shop</div>
+          <div class="kicker">Khu vực quản trị • Cửu Thiên Shop</div>
           <h1>Chụp ảnh – tự đo &amp; đăng lên web</h1>
-          <p>Dành cho admin: chụp ảnh món đồ, AI tự ước lượng chiều ngang – chiều dài và điền thông tin gợi ý. Admin chỉnh lại nếu cần rồi đăng lên web.</p>
+          <p>Chụp ảnh món đồ, AI ước lượng chiều ngang – chiều dài và điền thông tin gợi ý. Kiểm tra lại rồi đăng lên web.</p>
           <div class="up-steps">
             <span><b>1</b> Chụp ảnh</span>
             <span><b>2</b> AI tự đo</span>
@@ -143,7 +143,7 @@
           <div class="photo-actions">
             <label class="btn ghost sm" for="photoCamera"><svg class="icon icon-sm"><use href="#i-camera"></use></svg> Chụp ảnh</label>
             <label class="btn ghost sm" for="photoLibrary"><svg class="icon icon-sm"><use href="#i-upload"></use></svg> Chọn ảnh có sẵn</label>
-            <span class="photo-note">Ảnh được nén ngay trên máy trước khi gửi lên máy chủ.</span>
+            <span class="photo-note">Ảnh được tự tách nền, căn giữa và nén ngay trên máy trước khi gửi lên máy chủ.</span>
           </div>
           <small class="field-error" id="photoError">Vui lòng chụp hoặc chọn ảnh món đồ.</small>
           <div class="auto-note">
@@ -156,23 +156,23 @@
           <div class="target-box">
             <div class="target-head">
               <h3><svg class="icon"><use href="#i-hanger"></use></svg> Nơi đăng món đồ</h3>
-              <p>Chọn món sẽ lên sào trang chủ hay chỉ nằm trên sàn sản phẩm.</p>
+              <p>Chọn món sẽ lên trang chủ hay chỉ nằm trong danh mục sản phẩm.</p>
             </div>
             <div class="target-grid" role="radiogroup" aria-label="Nơi đăng món đồ">
               <label class="target-card">
                 <input type="radio" name="publishTarget" value="both" checked>
                 <span class="target-icon"><svg class="icon"><use href="#i-hanger"></use></svg></span>
                 <span class="target-text">
-                  <b>Sào đồ + Sàn</b>
-                  <small>Hiện trên sào trang chủ và trong danh mục sản phẩm.</small>
+                  <b>Trang chủ + Danh mục</b>
+                  <small>Hiện trong mục “Hàng đẹp mỗi ngày” và danh mục sản phẩm.</small>
                 </span>
               </label>
               <label class="target-card">
                 <input type="radio" name="publishTarget" value="floor">
                 <span class="target-icon"><svg class="icon"><use href="#i-bag"></use></svg></span>
                 <span class="target-text">
-                  <b>Chỉ Sàn</b>
-                  <small>Chỉ nằm trong danh mục, không bao giờ xuất hiện trên sào.</small>
+                  <b>Chỉ danh mục</b>
+                  <small>Chỉ nằm trong danh mục sản phẩm.</small>
                 </span>
               </label>
             </div>
@@ -334,10 +334,10 @@
                 <svg class="icon"><use href="#i-camera"></use></svg>
                 <span>Ảnh món đồ</span>
               </div>
-              <div class="preview-name" id="previewName">Tên món đồ admin up</div>
+              <div class="preview-name" id="previewName">Tên món đồ</div>
               <div class="preview-dims" id="previewDims">Vai – · Ngang – · Dài – · Tay – cm</div>
               <div class="preview-price" id="previewPrice">0 ₫</div>
-              <div class="preview-target" id="previewTarget"><svg class="icon icon-sm"><use href="#i-hanger"></use></svg> Đăng cả sào đồ và sàn</div>
+              <div class="preview-target" id="previewTarget"><svg class="icon icon-sm"><use href="#i-hanger"></use></svg> Đăng ở trang chủ và danh mục</div>
             </div>
             <p class="preview-note">Thông tin cập nhật ngay khi admin nhập.</p>
           </div>
@@ -354,17 +354,142 @@
       </div>
     </div>
 
+    <section class="section" id="bulk-upload">
+      <div class="container">
+        <div class="panel bulk-panel">
+          <div class="bulk-head">
+            <div>
+              <div class="rack-kicker">Quản trị • Đăng hàng loạt</div>
+              <h2>Đăng cả lô – tự tạo mã &amp; giá</h2>
+              <p>Chọn mã A–E, nhập một giá cho cả lô và chọn tối đa 100 ảnh. Hệ thống tự tách nền, căn giữa, tạo mã A-0001, A-0002… rồi đăng lên web.</p>
+            </div>
+            <span class="bulk-badge">Tối đa 100 ảnh / lô</span>
+          </div>
+
+          <form id="bulkUploadForm" novalidate>
+            <div class="bulk-tier-grid" role="radiogroup" aria-label="Chọn mã hàng theo khoảng giá">
+              <label class="bulk-tier selected">
+                <input type="radio" name="bulkCode" value="A" checked>
+                <b>Mã A</b><span>100.000 – 200.000 ₫</span>
+              </label>
+              <label class="bulk-tier">
+                <input type="radio" name="bulkCode" value="B">
+                <b>Mã B</b><span>200.000 – 300.000 ₫</span>
+              </label>
+              <label class="bulk-tier">
+                <input type="radio" name="bulkCode" value="C">
+                <b>Mã C</b><span>300.000 – 400.000 ₫</span>
+              </label>
+              <label class="bulk-tier">
+                <input type="radio" name="bulkCode" value="D">
+                <b>Mã D</b><span>400.000 – 700.000 ₫</span>
+              </label>
+              <label class="bulk-tier">
+                <input type="radio" name="bulkCode" value="E">
+                <b>Mã E</b><span>700.000 – 2.000.000 ₫</span>
+              </label>
+            </div>
+
+            <div class="field-grid bulk-fields">
+              <div class="field">
+                <label for="bulkPrice">Giá bán cho cả lô <span class="req">*</span></label>
+                <div class="price-field">
+                  <input id="bulkPrice" type="number" inputmode="numeric" min="100000" max="200000" step="1000" placeholder="150000">
+                  <span>₫</span>
+                </div>
+                <small class="field-hint" id="bulkPriceHint">Mã A: 100.000 – 200.000 ₫ mỗi món.</small>
+                <small class="field-error" id="bulkPriceError">Giá chưa đúng khoảng của mã đã chọn.</small>
+              </div>
+              <div class="field">
+                <label for="bulkCategory">Danh mục</label>
+                <select id="bulkCategory">
+                  <option value="shirt2h">Áo sơ mi 2 hand</option>
+                  <option value="quan">Quần</option>
+                  <option value="ao">Áo</option>
+                  <option value="brand">Hàng hiệu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bulkSize">Size chung</label>
+                <input id="bulkSize" type="text" maxlength="20" placeholder="M / L / Freesize" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bulkColor">Màu sắc</label>
+                <input id="bulkColor" type="text" maxlength="40" placeholder="Đang cập nhật" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bulkBrand">Thương hiệu</label>
+                <input id="bulkBrand" type="text" maxlength="40" placeholder="Cửu Thiên" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bulkMaterial">Chất liệu</label>
+                <input id="bulkMaterial" type="text" maxlength="40" placeholder="Đang cập nhật" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bulkFit">Form dáng</label>
+                <select id="bulkFit">
+                  <option>Regular</option>
+                  <option>Slim</option>
+                  <option>Relaxed</option>
+                  <option>Oversized</option>
+                  <option>Skinny</option>
+                  <option>Straight</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bulkNamePrefix">Tiền tố tên sản phẩm</label>
+                <input id="bulkNamePrefix" type="text" maxlength="40" placeholder="Cửu Thiên" value="Cửu Thiên" autocomplete="off">
+                <small class="field-hint">Tên tự sinh: “Cửu Thiên A-0001”.</small>
+              </div>
+              <div class="field">
+                <label for="bulkTarget">Nơi đăng</label>
+                <select id="bulkTarget">
+                  <option value="both">Trang chủ + Danh mục</option>
+                  <option value="floor">Chỉ danh mục</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bulk-drop" id="bulkDrop">
+              <input type="file" id="bulkFiles" accept="image/*" multiple hidden>
+              <label class="bulk-drop-label" for="bulkFiles">
+                <span class="bulk-drop-icon"><svg class="icon"><use href="#i-upload"></use></svg></span>
+                <b>Chọn ảnh cho cả lô</b>
+                <span>Bấm để chọn hoặc kéo ảnh vào đây · JPG, PNG, WEBP · tối đa 100 ảnh</span>
+              </label>
+            </div>
+
+            <div class="bulk-preview" id="bulkPreview" hidden></div>
+
+            <div class="bulk-progress" id="bulkProgress" hidden>
+              <div class="bulk-progress-bar"><span id="bulkProgressBar"></span></div>
+              <p id="bulkProgressText">Đang xử lý ảnh…</p>
+            </div>
+
+            <div class="bulk-actions">
+              <button class="btn" type="submit" id="bulkSubmit">
+                <svg class="icon icon-sm"><use href="#i-spark"></use></svg> Tạo &amp; đăng lô hàng
+              </button>
+              <button class="btn ghost sm" type="button" id="bulkClear">Xoá lô ảnh</button>
+              <span class="bulk-count" id="bulkCount">0/100 ảnh</span>
+            </div>
+            <p class="bulk-note">Mỗi ảnh thành một sản phẩm riêng với mã tăng dần. Ảnh được tách nền trắng, căn giữa và đổ bóng nhẹ ngay trên máy trước khi gửi.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="my-rack">
       <div class="container">
         <div class="panel rack-panel my-rack-panel">
           <div class="rack-head">
             <div>
-              <div class="rack-kicker">Admin • Đăng lên web</div>
-              <h2>Món admin vừa up bằng ảnh</h2>
+              <div class="rack-kicker">Quản trị • Đăng lên web</div>
+              <h2>Sản phẩm vừa đăng</h2>
               <p id="myRackCount">Chưa có món nào. Chụp ảnh và đăng món đầu tiên lên web.</p>
             </div>
             <div class="rack-head-actions">
-              <a class="btn ghost sm" href="index.html#sao-do">Xem sào trên trang chủ</a>
+              <a class="btn ghost sm" href="index.html#hang-dep">Xem Hàng đẹp mỗi ngày</a>
               <a class="btn ghost sm" href="#admin-orders">Quản lý đơn hàng</a>
             </div>
           </div>
@@ -373,7 +498,7 @@
           </div>
           <div class="rack-foot">
             <span id="storageNote"><svg class="icon"><use href="#i-camera"></use></svg> Ảnh và thông tin lưu trên máy chủ – mọi thiết bị cùng WiFi xem được.</span>
-            <span>Tối đa 20 món · Sào chỉ hiện món chọn “Sào + Sàn”.</span>
+            <span>Tối đa 1.000 món · Trang chủ chỉ hiện món chọn “Trang chủ + Danh mục”.</span>
           </div>
         </div>
       </div>
@@ -384,9 +509,9 @@
         <div class="panel admin-orders-panel">
           <div class="admin-orders-head">
             <div>
-              <div class="rack-kicker">Admin • Bán hàng</div>
+              <div class="rack-kicker">Quản trị • Bán hàng</div>
               <h2>Quản lý đơn hàng</h2>
-              <p id="adminOrderSource">Đơn hàng lưu trên máy chủ – admin xem được đơn từ mọi thiết bị cùng WiFi.</p>
+              <p id="adminOrderSource">Đơn hàng lưu trên máy chủ – quản trị viên xem được đơn từ mọi thiết bị cùng WiFi.</p>
             </div>
             <div class="admin-orders-actions">
               <select id="adminOrderFilter" aria-label="Lọc đơn theo trạng thái">
@@ -415,7 +540,7 @@
               <span>Đơn khách đặt trên web sẽ xuất hiện tại đây.</span>
             </div>
           </div>
-          <p class="info-note">Đơn COD: admin xác nhận đã thu tiền sau khi giao. Đơn chuyển khoản: admin kiểm tra và chuyển thanh toán sang “Đã thanh toán”. Thanh toán trong bản chính thức là mô phỏng.</p>
+          <p class="info-note">Đơn COD: admin xác nhận đã thu tiền sau khi giao. Đơn chuyển khoản: admin kiểm tra và chuyển thanh toán sang “Đã thanh toán”. Thanh toán trực tuyến đang ở chế độ thử nghiệm nội bộ.</p>
         </div>
       </div>
     </section>
@@ -435,7 +560,7 @@
             <span class="footer-logo-tagline">Đơn giản nhưng đẳng cấp</span>
           </a>
           <p class="footer-note">Cửu Thiên Shop – website web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
-          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Dữ liệu sản phẩm, giá và thương hiệu chỉ mang tính minh họa.</p>
+          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Sản phẩm và giá được cập nhật theo từng đợt hàng.</p>
           <div class="pay-row">
             <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">COD</span><span class="pay-chip">Chuyển khoản</span>
           </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0c0a">
-  <meta name="description" content="Cửu Thiên Shop – website thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực. Dữ liệu minh họa.">
+  <meta name="description" content="Cửu Thiên Shop – thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.">
   <title>Cửu Thiên Shop – Thời trang nam 2 hand &amp; hàng hiệu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,9 +52,6 @@
         <button type="submit" aria-label="Tìm"><svg class="icon icon-sm"><use href="#i-search"></use></svg></button>
       </form>
       <div class="header-actions">
-        <a class="up-btn" href="dang-ban.html" aria-label="Khu admin – up đồ bằng ảnh">
-          <svg class="icon"><use href="#i-camera"></use></svg><span>Admin up đồ</span>
-        </a>
         <button class="icon-btn notify-btn" type="button" data-notify aria-label="Thông báo">
           <svg class="icon"><use href="#i-bell"></use></svg>
         </button>
@@ -81,7 +78,7 @@
         <a href="category.html?cat=quan">Quần</a>
         <a href="category.html?cat=ao">Áo</a>
         <a href="category.html?cat=brand">Hàng Hiệu</a>
-        <a href="index.html#sao-do">Sào đồ</a>
+        <a href="index.html#hang-dep">Hàng đẹp</a>
         <a href="category.html?sort=new">Mới nhất</a>
         <a href="category.html?sort=discount" class="sale-link">Giá sốc</a>
       </div>
@@ -173,41 +170,42 @@
       </div>
     </section>
 
-    <section class="section" id="sao-do">
+    <section class="section home-rack" id="hang-dep">
       <div class="container">
         <div class="panel rack-panel">
           <div class="rack-head">
             <div>
-              <div class="rack-kicker"><span class="rack-live"></span> Sào đồ • Admin đăng</div>
-              <h2>Sản phẩm bán chạy</h2>
-              <p>Các sản phẩm được yêu thích và bán chạy nhất của Cửu Thiên Shop. Nhấp vào từng món để xem giá, thông tin và xoay 360°.</p>
+              <div class="rack-kicker"><span class="rack-live"></span> Cửu Thiên tuyển chọn</div>
+              <h2>Hàng đẹp mỗi ngày</h2>
+              <p>Mỗi ngày một vài món đẹp được chọn lọc: áo sơ mi 2 hand, quần và hàng hiệu đã xác thực. Form chuẩn, đã giặt hấp, sẵn sàng lên đồ. Chạm vào một món để ngắm cận cảnh.</p>
             </div>
             <div class="rack-head-actions">
-              <div class="rack-stat"><b id="rackTotal">0</b><span>món bán chạy</span></div>
-              <a class="btn sm" href="dang-ban.html"><svg class="icon icon-sm"><use href="#i-camera"></use></svg> Đăng món mới</a>
+              <div class="rack-stat"><b id="rackTotal">0</b><span>món đang bày</span></div>
+              <a class="btn sm" href="category.html">Xem tất cả</a>
             </div>
           </div>
-          <div class="rack-stage" id="rackStage">
-            <div class="rack-rail" aria-hidden="true"></div>
-            <button class="rack-arrow prev" type="button" data-rack-prev aria-label="Xem món trước">
+          <div class="rail-stage" id="rackStage">
+            <div class="rail-bar" aria-hidden="true"></div>
+            <button class="rail-arrow prev" type="button" data-rack-prev aria-label="Xem món trước">
               <svg class="icon"><use href="#i-arrow-left"></use></svg>
             </button>
-            <div class="rack-scroll" id="rackScroll">
-              <div class="rack" id="bestRack" role="list" aria-label="Sản phẩm bán chạy"></div>
+            <div class="rail-scroll" id="rackScroll">
+              <div class="rail-track" id="bestRack" role="list" aria-label="Hàng đẹp mỗi ngày"></div>
             </div>
             <div class="rack-empty" id="rackEmpty" hidden>
               <svg class="icon"><use href="#i-hanger"></use></svg>
-              <b>Chưa có sản phẩm bán chạy</b>
-              <p>Admin chụp ảnh món đồ đầu tiên để món đó xuất hiện tại đây.</p>
-              <a class="btn sm" href="dang-ban.html">Chụp &amp; đăng món đầu tiên</a>
+              <b>Hàng mới đang lên kệ</b>
+              <p>Ghé lại mỗi ngày để xem những món đẹp nhất vừa được Cửu Thiên chọn.</p>
+              <a class="btn sm" href="category.html">Xem sản phẩm</a>
             </div>
-            <button class="rack-arrow next" type="button" data-rack-next aria-label="Xem món tiếp theo">
+            <button class="rail-arrow next" type="button" data-rack-next aria-label="Xem món tiếp theo">
               <svg class="icon"><use href="#i-arrow-right"></use></svg>
             </button>
+            <div class="rail-focus" id="rackFocus" hidden aria-live="polite"></div>
           </div>
           <div class="rack-foot">
-            <span><svg class="icon"><use href="#i-spark"></use></svg> Sào cập nhật ngay khi admin đăng món mới.</span>
-            <span>Dữ liệu minh họa.</span>
+            <span><svg class="icon"><use href="#i-spark"></use></svg> Bộ sưu tập được làm mới mỗi ngày · Chạm vào món đồ để xem chi tiết.</span>
+            <span>Cửu Thiên Shop</span>
           </div>
         </div>
       </div>
@@ -288,7 +286,7 @@
             </details>
             <details class="faq-item">
               <summary>Làm sao biết hàng hiệu đã xác thực?</summary>
-              <div class="faq-a">Sản phẩm có badge “Đã xác thực” được kiểm tra tem mác, đường may, chất liệu và phụ kiện. Trong bản chính thức, thông tin xác thực là dữ liệu minh họa.</div>
+              <div class="faq-a">Sản phẩm có badge “Đã xác thực” được kiểm tra tem mác, đường may, chất liệu và phụ kiện trước khi lên kệ.</div>
             </details>
             <details class="faq-item">
               <summary>Like new, Đã dùng tốt và Vintage khác nhau thế nào?</summary>
@@ -296,11 +294,11 @@
             </details>
             <details class="faq-item">
               <summary>Có đổi trả không?</summary>
-              <div class="faq-a">bản chính thức mô phỏng chính sách đổi trả 7 ngày nếu sản phẩm sai mô tả. Khi vận hành thật, chính sách sẽ do khách hàng quyết định và hiển thị tại đây.</div>
+              <div class="faq-a">Cửu Thiên hỗ trợ đổi trả 7 ngày nếu sản phẩm sai mô tả, sai size hoặc có lỗi chưa được ghi rõ.</div>
             </details>
             <details class="faq-item">
-              <summary>Đây có phải website bán hàng thật không?</summary>
-              <div class="faq-a">Đây là website phục vụ review. Toàn bộ hình ảnh, giá và thương hiệu chỉ mang tính minh họa, không phải giao dịch thật.</div>
+              <summary>Mua hàng tại Cửu Thiên như thế nào?</summary>
+              <div class="faq-a">Bạn chọn sản phẩm, thêm vào giỏ và đặt hàng trực tiếp trên website. Cửu Thiên sẽ liên hệ xác nhận đơn trong thời gian sớm nhất.</div>
             </details>
           </div>
         </div>
@@ -322,7 +320,7 @@
             <span class="footer-logo-tagline">Đơn giản nhưng đẳng cấp</span>
           </a>
           <p class="footer-note">Cửu Thiên Shop – website web thời trang nam: áo sơ mi 2 hand, quần, áo và hàng hiệu đã xác thực.</p>
-          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Dữ liệu sản phẩm, giá và thương hiệu chỉ mang tính minh họa.</p>
+          <p class="footer-note">Hình ảnh: Pexels &amp; Unsplash. Thương hiệu thuộc về chủ sở hữu tương ứng.</p>
           <div class="pay-row">
             <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">COD</span><span class="pay-chip">Chuyển khoản</span>
           </div>
@@ -334,7 +332,6 @@
             <li><a href="thong-tin.html#cach-mua">Cách mua hàng</a></li>
             <li><a href="thong-tin.html#xac-thuc">Xác thực hàng hiệu</a></li>
             <li><a href="thong-tin.html#lien-he">Liên hệ</a></li>
-            <li><a href="dang-ban.html">Admin up đồ bằng ảnh</a></li>
           </ul>
         </div>
         <div class="footer-col">
