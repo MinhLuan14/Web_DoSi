@@ -12,32 +12,39 @@ Website bán hàng thời trang nam (áo sơ mi 2 hand, quần, áo, hàng hiệ
 
 ## Cấu trúc
 
-- `index.html` – trang chủ (banner, “Hàng đẹp mỗi ngày”, danh mục, hãng hiệu)
+- `index.html` – trang chủ (banner, sào đồ bán chạy, đăng nhập thành viên, danh mục, hãng hiệu)
 - `category.html` – danh mục & lọc sản phẩm
 - `product.html` – chi tiết sản phẩm
 - `thong-tin.html` – giới thiệu, style, chính sách
-- `admin-dang-nhap.html` – đăng nhập khu quản trị
+- `admin-dang-nhap.html` – chuyển hướng về đăng nhập quản trị tại trang chủ
 - `dang-ban.html` – khu quản trị: đăng sản phẩm lẻ, đăng cả lô, quản lý đơn
 - `css/` – `style.css` (base) + `cuu-thien-theme.css` (brand)
-- `js/app.js` – render, lọc, giỏ hàng, đặt hàng, upload, sào đồ tương tác
-- `js/admin-login.js` – đăng nhập quản trị
+- `js/app.js` – render, lọc, giỏ hàng, đặt hàng, upload, sào đồ tương tác, đăng nhập và chỉnh sửa trực tiếp
 - `server.js` – server Node + API + xác thực admin
 - `data/products.js` – dữ liệu sản phẩm mẫu
+- `data/catalog-edits.js` – phần chỉnh sửa/xóa sản phẩm mẫu do server tạo
 - `assets/img/` – ảnh
 - `uploads/` – ảnh & JSON sản phẩm đăng
-- `store/` – đơn hàng và tồn kho
+- `store/` – đơn hàng, tồn kho và phần chỉnh sửa sản phẩm mẫu
 
-## Khu “Hàng đẹp mỗi ngày”
+## Sào đồ bán chạy
 
-- 8 món được tuyển chọn trên một thanh treo; kéo ngang hoặc dùng nút mũi tên để xem thêm.
-- Chạm vào một món để mở khung cận cảnh: thông tin biên tập bên trái, món đồ treo bên phải.
-- Trong khung cận cảnh có nút thêm giỏ, mở trang chi tiết, chuyển món trước/sau; đóng bằng X, phím Esc hoặc phím mũi tên trái/phải.
-- Sản phẩm admin đăng được ưu tiên; nếu chưa đủ 8 món, hệ thống bổ sung từ bộ sưu tập. Khi kho trống, sào dùng danh sách tuyển chọn mặc định.
-- Món đã giữ hoặc đã bán tự động biến khỏi sào.
+- Sào treo kim loại với móc áo, thẻ thứ hạng và huy hiệu “Bán chạy”; kéo ngang hoặc dùng nút mũi tên để xem thêm.
+- Chạm vào ảnh để lật mặt sau; nhấp vào tên món để mở khung xem chi tiết, lật mặt và xoay 360°.
+- Món admin đăng được ưu tiên; nếu chưa đủ 12 món, hệ thống bổ sung từ bộ sưu tập.
+- Món đã giữ hoặc đã bán tự động biến khỏi sào; món bị admin xóa cũng biến khỏi mọi trang.
+
+## Đăng nhập trên trang chủ
+
+- Khung “Thành viên Cửu Thiên” ngay dưới banner có hai lựa chọn: **Khách hàng** và **Quản trị**.
+- Khách hàng đăng nhập nhanh bằng họ tên + số điện thoại; phiên lưu trên trình duyệt hiện tại, dùng để điền sẵn thông tin giao hàng và xem đơn đã đặt.
+- Quản trị đăng nhập bằng tài khoản server; sau khi đăng nhập, thanh công cụ quản trị xuất hiện và admin có thể sửa trực tiếp trên cửa hàng.
+- Nút “Tài khoản” trên header cũng mở cùng khung đăng nhập.
 
 ## Khu quản trị
 
-- Vào bằng biểu tượng ổ khóa nhỏ ở góc dưới bên phải trang khách hàng, hoặc mở trực tiếp `http://localhost:5500/dang-ban.html` (tự chuyển đến trang đăng nhập).
+- Đăng nhập ngay trên trang chủ: khung “Thành viên Cửu Thiên” → **Quản trị**, hoặc nút “Tài khoản” trên header.
+- Mở trực tiếp `http://localhost:5500/dang-ban.html` khi chưa đăng nhập sẽ được chuyển về trang chủ và tự mở tab đăng nhập quản trị.
 - Tài khoản mặc định:
   - Tên đăng nhập: `admin`
   - Mật khẩu: `cuuthien2026`
@@ -50,7 +57,15 @@ set ADMIN_SECRET=chuoi_bi_mat_ngau_nhien
 node server.js
 ```
 
-Phiên đăng nhập dùng cookie HttpOnly, hết hạn sau 12 giờ. API đăng/gỡ sản phẩm, xem đơn admin và cập nhật đơn đều yêu cầu đăng nhập.
+Phiên đăng nhập dùng cookie HttpOnly, hết hạn sau 12 giờ. API đăng/gỡ/sửa sản phẩm, xem đơn admin và cập nhật đơn đều yêu cầu đăng nhập. `admin-dang-nhap.html` chỉ còn là trang chuyển hướng dự phòng.
+
+## Chỉnh sửa trực tiếp trên cửa hàng
+
+- Sau khi đăng nhập admin, thanh công cụ ở cuối trang cho phép bật/tắt chế độ chỉnh sửa hoặc xem như khách.
+- Ở chế độ chỉnh sửa, nút bút chì xuất hiện trên ảnh sản phẩm, thẻ sào đồ và trang chi tiết.
+- Admin sửa được tên, giá, ảnh chính và xóa sản phẩm ngay trong khung chỉnh sửa.
+- Sản phẩm mẫu (`sp001`…) được lưu phần chỉnh sửa vào `store/catalog-overrides.json` và sinh ra `data/catalog-edits.js`; sản phẩm admin đăng cập nhật trực tiếp trong `uploads/uploads.json`.
+- Xóa sản phẩm mẫu là ẩn mềm (đơn hàng cũ vẫn giữ nguyên). Món đang giữ hoặc đã bán không thể xóa.
 
 ## Đăng sản phẩm
 
@@ -81,6 +96,7 @@ Phiên đăng nhập dùng cookie HttpOnly, hết hạn sau 12 giờ. API đăng
 
 - `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/session`
 - `GET /api/uploads` (công khai), `POST /api/uploads`, `POST /api/uploads/bulk`, `DELETE /api/uploads/:id` (admin)
+- `PATCH /api/catalog/:id`, `DELETE /api/catalog/:id` (admin) – sửa/xóa sản phẩm mẫu và sản phẩm đăng
 - `GET /api/inventory`
 - `GET /api/orders`, `POST /api/orders`, `PATCH /api/orders/:id`
 - `POST /api/orders/:id/pay`
@@ -88,6 +104,7 @@ Phiên đăng nhập dùng cookie HttpOnly, hết hạn sau 12 giờ. API đăng
 ## Dữ liệu
 
 - Sản phẩm đăng: `uploads/uploads.json` + ảnh trong `uploads/`.
+- Chỉnh sửa sản phẩm mẫu: `store/catalog-overrides.json` + `data/catalog-edits.js`.
 - Đơn hàng: `store/orders.json`.
 - Tồn kho: `store/inventory.json`.
 - Reset: đặt các file JSON về `[]` / `{}` và xóa ảnh trong `uploads/` (giữ `.gitkeep`).

@@ -6,9 +6,9 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
 - Mở trình duyệt: http://localhost:5500
 
 2. TRANG KHÁCH HÀNG
-- Trang chủ: banner, “Hàng đẹp mỗi ngày”, danh mục, hãng hiệu.
-- “Hàng đẹp mỗi ngày”: dãy đồ treo sản phẩm. Kéo ngang để xem thêm, chạm vào một món để mở khung ngắm cận cảnh.
-- Trong khung cận cảnh: xem mã, giá, chất liệu, size; thêm vào giỏ, mở trang chi tiết, chuyển món trước/sau. Đóng bằng nút X hoặc phím Esc.
+- Trang chủ: banner, “Sào đồ bán chạy”, đăng nhập thành viên, danh mục, hãng hiệu.
+- Khung “Thành viên Cửu Thiên” dưới banner: khách đăng nhập nhanh bằng họ tên + số điện thoại; quản trị đăng nhập bằng tài khoản riêng.
+- “Sào đồ bán chạy”: dãy đồ treo trên thanh kim loại. Kéo ngang hoặc bấm mũi tên để xem thêm; chạm vào ảnh để lật mặt sau, nhấp tên món để mở khung xem chi tiết và xoay 360°.
 - Danh mục: lọc theo loại, size, tình trạng, giá, thương hiệu.
 - Chi tiết sản phẩm: ảnh, số đo, thêm giỏ.
 - Thông tin: giới thiệu, style, chính sách.
@@ -17,8 +17,8 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
 - SAVE10, NEWBIE, FREESHIP, Cửu Thiên 10.
 
 4. KHU QUẢN TRỊ
-- Khách hàng vào bằng biểu tượng ổ khóa nhỏ ở góc dưới bên phải trang.
-- Hoặc mở trực tiếp http://localhost:5500/dang-ban.html – hệ thống tự chuyển đến trang đăng nhập.
+- Đăng nhập ngay trên trang chủ: khung “Thành viên Cửu Thiên” → Quản trị, hoặc nút “Tài khoản” trên header.
+- Mở trực tiếp http://localhost:5500/dang-ban.html khi chưa đăng nhập sẽ được chuyển về trang chủ và tự mở tab đăng nhập quản trị.
 - Tài khoản mặc định:
   + Tên đăng nhập: admin
   + Mật khẩu: cuuthien2026
@@ -28,6 +28,12 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
   set ADMIN_SECRET=chuoi_bi_mat_ngau_nhien
   node server.js
 - Phiên đăng nhập giữ trong 12 giờ. Bấm “Đăng xuất” để thoát.
+
+4b. CHỈNH SỬA TRỰC TIẾP TRÊN CỬA HÀNG
+- Sau khi đăng nhập quản trị, thanh công cụ ở cuối trang cho phép bật/tắt chỉnh sửa hoặc xem như khách.
+- Bấm nút bút chì trên ảnh sản phẩm, thẻ sào đồ hoặc trang chi tiết để sửa tên, giá, ảnh hoặc xóa.
+- Sản phẩm mẫu lưu chỉnh sửa vào store/catalog-overrides.json và data/catalog-edits.js.
+- Xóa sản phẩm mẫu là ẩn mềm; món đang giữ hoặc đã bán không thể xóa.
 
 5. ĐĂNG SẢN PHẨM LẺ
 - Chụp/chọn ảnh, kiểm tra phần tự tách nền và gợi ý số đo.
@@ -53,16 +59,17 @@ CỬU THIÊN SHOP – HƯỚNG DẪN NHANH
 
 8. DỮ LIỆU
 - Sản phẩm đăng: uploads/uploads.json + ảnh trong uploads/.
+- Chỉnh sửa sản phẩm mẫu: store/catalog-overrides.json + data/catalog-edits.js.
 - Đơn hàng: store/orders.json.
 - Tồn kho / trạng thái món: store/inventory.json.
-- Reset: đặt uploads/uploads.json, store/orders.json về [] và store/inventory.json về {}, sau đó xóa ảnh trong uploads/ (giữ .gitkeep).
+- Reset: đặt uploads/uploads.json, store/orders.json về [], store/inventory.json và store/catalog-overrides.json về {}, sau đó xóa ảnh trong uploads/ (giữ .gitkeep).
 
 9. CẤU TRÚC
 - index.html, category.html, product.html, thong-tin.html
-- admin-dang-nhap.html, dang-ban.html
+- admin-dang-nhap.html (chuyển hướng), dang-ban.html
 - css/ (style.css, cuu-thien-theme.css)
-- js/ (app.js, admin-login.js)
-- data/products.js
+- js/ (app.js)
+- data/products.js, data/catalog-edits.js
 - assets/img/
 - uploads/, store/
 - server.js, KHOI_DONG.bat

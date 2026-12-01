@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0c0a">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Đăng nhập khu vực quản trị Cửu Thiên Shop.">
+  <meta name="description" content="Chuyển hướng đến đăng nhập quản trị tại trang chủ Cửu Thiên Shop.">
+  <meta http-equiv="refresh" content="0; url=index.html#dang-nhap-admin">
   <title>Đăng nhập quản trị | Cửu Thiên Shop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,28 +37,24 @@
         <svg viewBox="0 0 44 28" focusable="false"><path d="M7 21 4 7l9 7L22 3l9 11 9-7-3 14H7Z"/><path d="M8 25h28"/></svg>
       </div>
       <div class="rack-kicker">Khu vực quản trị</div>
-      <h1 id="adminLoginTitle">Đăng nhập quản trị</h1>
-      <p class="admin-login-sub">Chỉ dành cho quản trị viên Cửu Thiên Shop. Khách hàng vui lòng quay lại cửa hàng.</p>
-
-      <form id="adminLoginForm" novalidate>
-        <div class="field">
-          <label for="adminUser">Tên đăng nhập</label>
-          <input id="adminUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nhập tên đăng nhập" maxlength="60" required>
-        </div>
-        <div class="field">
-          <label for="adminPass">Mật khẩu</label>
-          <input id="adminPass" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" maxlength="200" required>
-        </div>
-        <p class="admin-login-error" id="adminLoginError" role="alert" hidden></p>
-        <button class="btn block" type="submit">Đăng nhập</button>
-      </form>
-
-      <p class="admin-login-note">Phiên đăng nhập được giữ trong 12 giờ. Nếu quên mật khẩu, liên hệ người quản trị hệ thống.</p>
+      <h1 id="adminLoginTitle">Đang chuyển đến trang đăng nhập</h1>
+      <p class="admin-login-sub">Đăng nhập quản trị đã được đưa về trang chủ Cửu Thiên Shop. Nếu trình duyệt không tự chuyển, bấm nút bên dưới.</p>
+      <p><a class="btn block" href="index.html#dang-nhap-admin">Đăng nhập quản trị tại trang chủ</a></p>
+      <p class="admin-login-note">Khách hàng chỉ cần đăng nhập nhanh ở khung “Thành viên Cửu Thiên” trên trang chủ.</p>
     </section>
   </main>
 
   <footer class="admin-login-footer">© 2026 Cửu Thiên Shop. All rights reserved.</footer>
 
-  <script src="js/admin-login.js"></script>
+  <script>
+    (function () {
+      try {
+        var next = new URLSearchParams(location.search).get('next') || '';
+        location.replace('index.html' + (next ? '?next=' + encodeURIComponent(next) : '') + '#dang-nhap-admin');
+      } catch (e) {
+        location.replace('index.html#dang-nhap-admin');
+      }
+    })();
+  </script>
 </body>
 </html>

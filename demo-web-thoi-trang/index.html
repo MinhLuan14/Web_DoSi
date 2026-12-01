@@ -134,6 +134,22 @@
       </div>
     </section>
 
+    <section class="member-bar" id="memberBar" aria-label="Đăng nhập thành viên">
+      <div class="container">
+        <div class="member-card">
+          <div class="member-copy">
+            <span class="member-kicker">Thành viên Cửu Thiên</span>
+            <b id="memberTitle">Đăng nhập để theo dõi đơn hàng</b>
+            <span id="memberSub">Đăng nhập nhanh để điền sẵn thông tin giao hàng và xem đơn đã đặt.</span>
+          </div>
+          <div class="member-actions" id="memberActions">
+            <button class="btn sm" type="button" data-open-auth="customer">Khách hàng</button>
+            <button class="btn ghost sm" type="button" data-open-auth="admin">Quản trị</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="brand-promise" aria-label="Cam kết của Cửu Thiên Shop">
       <div class="container">
         <div class="promise-bar">
@@ -175,36 +191,38 @@
         <div class="panel rack-panel">
           <div class="rack-head">
             <div>
-              <div class="rack-kicker"><span class="rack-live"></span> Cửu Thiên tuyển chọn</div>
-              <h2>Hàng đẹp mỗi ngày</h2>
-              <p>Mỗi ngày một vài món đẹp được chọn lọc: áo sơ mi 2 hand, quần và hàng hiệu đã xác thực. Form chuẩn, đã giặt hấp, sẵn sàng lên đồ. Chạm vào một món để ngắm cận cảnh.</p>
+              <div class="rack-kicker"><span class="rack-live"></span> Sào đồ • Cửu Thiên tuyển chọn</div>
+              <h2>Sản phẩm bán chạy</h2>
+              <p>Những món được yêu thích và bán chạy nhất của Cửu Thiên Shop. Nhấp vào tên món để xem giá, thông tin và lật xoay 360°.</p>
             </div>
             <div class="rack-head-actions">
-              <div class="rack-stat"><b id="rackTotal">0</b><span>món đang bày</span></div>
-              <a class="btn sm" href="category.html">Xem tất cả</a>
+              <div class="rack-stat"><b id="rackTotal">0</b><span>món bán chạy</span></div>
+              <a class="btn sm admin-only" href="dang-ban.html"><svg class="icon icon-sm"><use href="#i-camera"></use></svg> Đăng món mới</a>
+              <a class="btn sm ghost customer-only" href="category.html">Xem tất cả</a>
             </div>
           </div>
-          <div class="rail-stage" id="rackStage">
-            <div class="rail-bar" aria-hidden="true"></div>
-            <button class="rail-arrow prev" type="button" data-rack-prev aria-label="Xem món trước">
+          <div class="rack-stage" id="rackStage">
+            <div class="rack-rail" aria-hidden="true"></div>
+            <button class="rack-arrow prev" type="button" data-rack-prev aria-label="Xem món trước">
               <svg class="icon"><use href="#i-arrow-left"></use></svg>
             </button>
-            <div class="rail-scroll" id="rackScroll">
-              <div class="rail-track" id="bestRack" role="list" aria-label="Hàng đẹp mỗi ngày"></div>
+            <div class="rack-scroll" id="rackScroll">
+              <div class="rack" id="bestRack" role="list" aria-label="Sản phẩm bán chạy"></div>
             </div>
             <div class="rack-empty" id="rackEmpty" hidden>
               <svg class="icon"><use href="#i-hanger"></use></svg>
               <b>Hàng mới đang lên kệ</b>
-              <p>Ghé lại mỗi ngày để xem những món đẹp nhất vừa được Cửu Thiên chọn.</p>
-              <a class="btn sm" href="category.html">Xem sản phẩm</a>
+              <p class="customer-only">Ghé lại mỗi ngày để xem những món đẹp nhất vừa được Cửu Thiên chọn.</p>
+              <p class="admin-only">Admin chụp ảnh món đồ đầu tiên để món đó xuất hiện tại đây.</p>
+              <a class="btn sm customer-only" href="category.html">Xem sản phẩm</a>
+              <a class="btn sm admin-only" href="dang-ban.html">Chụp &amp; đăng món đầu tiên</a>
             </div>
-            <button class="rail-arrow next" type="button" data-rack-next aria-label="Xem món tiếp theo">
+            <button class="rack-arrow next" type="button" data-rack-next aria-label="Xem món tiếp theo">
               <svg class="icon"><use href="#i-arrow-right"></use></svg>
             </button>
-            <div class="rail-focus" id="rackFocus" hidden aria-live="polite"></div>
           </div>
           <div class="rack-foot">
-            <span><svg class="icon"><use href="#i-spark"></use></svg> Bộ sưu tập được làm mới mỗi ngày · Chạm vào món đồ để xem chi tiết.</span>
+            <span><svg class="icon"><use href="#i-spark"></use></svg> Sào cập nhật mỗi ngày · Nhấp vào tên món để lật xoay 360°.</span>
             <span>Cửu Thiên Shop</span>
           </div>
         </div>
@@ -361,6 +379,7 @@
   </footer>
 
   <script src="data/products.js"></script>
+  <script src="data/catalog-edits.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

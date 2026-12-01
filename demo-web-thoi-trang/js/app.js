@@ -2,8 +2,33 @@
 (function () {
   'use strict';
 
-  const PRODUCTS = window.PRODUCTS || [];
+  const CATALOG_EDITS = window.CATALOG_EDITS || {};
   const CATEGORY_LABELS = window.CATEGORY_LABELS || {};
+
+  function applyCatalogEdit(product) {
+    if (!product || !product.id) return product;
+    const edit = CATALOG_EDITS[product.id];
+    if (!edit || typeof edit !== 'object') return product;
+    const next = Object.assign({}, product);
+    if (edit.name) next.name = String(edit.name);
+    if (Number(edit.price) > 0) {
+      next.price = Math.round(Number(edit.price));
+      if (Number(next.originalPrice) > next.price) {
+        next.discount = Math.round((1 - next.price / Number(next.originalPrice)) * 100);
+      } else {
+        next.originalPrice = next.price;
+        next.discount = 0;
+      }
+    }
+    if (edit.img) {
+      next.img = String(edit.img);
+      next.gallery = [String(edit.img)];
+    }
+    if (edit.hidden) next.hidden = true;
+    return next;
+  }
+
+  const PRODUCTS = (window.PRODUCTS || []).map(applyCatalogEdit).filter((product) => !product.hidden);
   const CART_KEY = 'ct_cart_v1';
   const WISH_KEY = 'ct_wish_v1';
   const UPLOAD_KEY = 'ct_uploads_v1';
@@ -109,6 +134,23 @@
   const UPLOAD_API = 'api/uploads';
   const ORDER_API = 'api/orders';
   const INVENTORY_API = 'api/inventory';
+  const CATALOG_API = 'api/catalog';
+  const ADMIN_EDIT_KEY = 'ct_admin_edit_v1';
+
+  let adminSession = { authenticated: false, user: null, expiresAt: 0, checked: false };
+  let adminEditMode = readSessionFlag(ADMIN_EDIT_KEY, true);
+
+  function readSessionFlag(key, fallback) {
+    try {
+      const value = sessionStorage.getItem(key);
+      return value == null ? fallback : value === '1';
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function writeSessionFlag(key, value) {
+    try { sessionStorage.setItem(key, value ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
 
   function normalizeUploads(list) {
     return Array.isArray(list)
@@ -178,6 +220,8 @@
     return inventoryCache[id] || null;
   }
   function isProductHidden(id) {
+    const edit = CATALOG_EDITS[id];
+    if (edit && edit.hidden) return true;
     const entry = inventoryCache[id];
     return !!entry && (entry.status === 'reserved' || entry.status === 'sold');
   }
@@ -400,10 +444,12 @@
         name: '',
         phone: '',
         email: '',
-        address: ''
+        address: '',
+        signedIn: false
       };
       writeJSON(CUSTOMER_KEY, customer);
     }
+    if (typeof customer.signedIn !== 'boolean') customer.signedIn = false;
     return customer;
   }
 
@@ -717,6 +763,10 @@
 
   async function openAccount() {
     const customer = getCustomer();
+    if (!customer.signedIn) {
+      openAuthModal('customer');
+      return;
+    }
     openInfo('Tài khoản & đơn hàng', '<p class="info-note">Đang tải đơn hàng…</p>');
     const [result] = await Promise.all([fetchOrders(), loadUploads()]);
     const wished = getWish().map(findProductById).filter(Boolean).slice(0, 5);
@@ -767,6 +817,7 @@
       '<div class="info-actions">' +
       '  <a class="btn sm" href="category.html">Tiếp tục mua sắm</a>' +
       '  <button class="btn ghost sm" type="button" data-notify>Thông báo</button>' +
+      '  <button class="btn ghost sm" type="button" data-account-logout>Đăng xuất</button>' +
       '  <button class="btn ghost sm" type="button" data-account-clear>Xóa dữ liệu trên máy</button>' +
       '</div>' +
       '<p class="info-note">' +
@@ -775,6 +826,14 @@
         : 'Chưa kết nối máy chủ – đơn hàng chỉ lưu trên trình duyệt này. Chạy server để đơn được lưu tập trung.') +
       ' Mọi thông tin thanh toán đều được bảo mật.</p>';
     openInfo('Tài khoản & đơn hàng', html);
+
+    const logoutButton = $('#infoBody [data-account-logout]');
+    if (logoutButton) {
+      logoutButton.addEventListener('click', () => {
+        customerLogout();
+        closeInfo();
+      });
+    }
 
     const clearButton = $('#infoBody [data-account-clear]');
     if (clearButton) {
@@ -1889,11 +1948,12 @@
   function productCard(product) {
     const liked = isWished(product.id);
     return (
-      '<article class="product-card">' +
+      '<article class="product-card" data-product-id="' + esc(product.id) + '">' +
       '  <div class="p-img">' +
       '    <a href="product.html?id=' + product.id + '" aria-label="' + esc(product.name) + '">' +
       '      <img loading="lazy" src="' + product.img + '" alt="' + esc(product.name) + '">' +
       '    </a>' +
+      adminEditButton(product.id) +
       '    <div class="badge-stack">' +
       '      <span class="badge condition">' + esc(product.condition) + '</span>' +
       (product.authenticated
@@ -2084,195 +2144,24 @@
     );
   }
 
-  const HOME_RACK_PICKS = ['sp059', 'sp058', 'sp060', 'sp061', 'sp001', 'sp067', 'sp071', 'sp072'];
-  let homeRailItems = [];
-  let homeRailIndex = 0;
-  let homeRailTrigger = null;
-
-  function railShortPrice(value) {
-    const price = Number(value) || 0;
-    if (price >= 1000000) {
-      const millions = Math.round((price / 1000000) * 10) / 10;
-      return String(millions).replace('.', ',') + 'tr';
-    }
-    return Math.round(price / 1000) + 'k';
-  }
-
-  function railHangerMarkup(extraClass) {
-    return (
-      '<svg class="rail-hanger-svg' + (extraClass ? ' ' + extraClass : '') + '" viewBox="0 0 120 72" aria-hidden="true" focusable="false">' +
-      '<path class="rail-hanger-hook" d="M60 38V24c0-5 3-8 8-8s8 3 8 8-4 8-9 8"/>' +
-      '<path class="rail-hanger-wood" d="M60 38 10 63c-4 2-3 6 2 6h96c5 0 6-4 2-6L60 38Z"/>' +
-      '<path class="rail-hanger-bar" d="M20 67h80"/>' +
-      '</svg>'
-    );
-  }
-
-  function railViewFromUpload(upload) {
-    const rawSize = String(upload.size || 'Freesize');
-    return {
-      kind: 'upload',
-      id: upload.id,
-      name: upload.name || 'Món đồ Cửu Thiên',
-      brand: upload.brand || 'Cửu Thiên',
-      img: upload.photo,
-      price: Number(upload.price) || 0,
-      originalPrice: 0,
-      code: upload.code || 'Mới lên kệ',
-      condition: upload.condition || 'Like new',
-      material: upload.material || 'Đang cập nhật',
-      fit: upload.fit || 'Regular',
-      origin: '',
-      sizes: rawSize.split(/[\/,|]+/).map((size) => size.trim()).filter(Boolean),
-      desc: upload.desc || 'Món đồ đã được Cửu Thiên kiểm tra form và vệ sinh trước khi lên kệ.',
-      href: 'product.html?id=' + encodeURIComponent(upload.id),
-      sold: 0,
-      badge: 'Mới lên kệ'
-    };
-  }
-
-  function railViewFromProduct(product) {
-    return {
-      kind: 'catalog',
-      id: product.id,
-      name: product.name,
-      brand: product.brand || 'Cửu Thiên',
-      img: product.img,
-      price: Number(product.price) || 0,
-      originalPrice: Number(product.originalPrice) || 0,
-      code: String(product.id || '').toUpperCase(),
-      condition: product.condition || 'Like new',
-      material: product.material || 'Đang cập nhật',
-      fit: 'Chuẩn form',
-      origin: product.origin || '',
-      sizes: Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ['Freesize'],
-      desc: product.desc || 'Món đồ đã được Cửu Thiên kiểm tra form và vệ sinh trước khi lên kệ.',
-      href: 'product.html?id=' + encodeURIComponent(product.id),
-      sold: Number(product.sold) || 0,
-      badge: product.authenticated ? 'Đã xác thực' : ''
-    };
-  }
-
-  function railItemMarkup(item, index) {
-    const original = item.originalPrice > item.price
-      ? '<s>' + money(item.originalPrice) + '</s>'
-      : '';
-    return (
-      '<article class="rail-item" role="listitem">' +
-      '<button class="rail-open" type="button" data-rail-open="' + index + '" aria-label="Xem chi tiết ' + esc(item.name) + '">' +
-      '<span class="rail-tag" aria-hidden="true"><i></i><b>' + String(index + 1).padStart(2, '0') + '</b><em>' + railShortPrice(item.price) + '</em></span>' +
-      '<span class="rail-hanger" aria-hidden="true">' + railHangerMarkup() + '</span>' +
-      '<span class="rail-garment">' +
-      '  <span class="rail-photo"><img loading="lazy" src="' + esc(item.img) + '" alt="' + esc(item.name) + '"></span>' +
-      (item.badge ? '<span class="rail-badge">' + esc(item.badge) + '</span>' : '') +
-      '</span>' +
-      '<span class="rail-caption">' +
-      '  <span class="rail-brand">' + esc(item.brand) + '</span>' +
-      '  <span class="rail-name">' + esc(item.name) + '</span>' +
-      '  <span class="rail-price"><b>' + money(item.price) + '</b>' + original + '</span>' +
-      '</span>' +
-      '</button>' +
-      '</article>'
-    );
-  }
-
-  function railDetailMarkup(item, index) {
-    const oldPrice = item.originalPrice > item.price
-      ? '<s>' + money(item.originalPrice) + '</s>'
-      : '';
-    const sizes = Array.isArray(item.sizes) && item.sizes.length ? item.sizes : ['Freesize'];
-    const sizeChips = sizes.map((size) => '<span>' + esc(size) + '</span>').join('');
-    const addButton = item.kind === 'upload'
-      ? '<button class="btn rail-add" type="button" data-add-upload="' + esc(item.id) + '">Thêm vào giỏ</button>'
-      : '<button class="btn rail-add" type="button" data-add-catalog="' + esc(item.id) + '">Thêm vào giỏ</button>';
-    const originRow = item.origin
-      ? '<div><span>Xuất xứ</span><b>' + esc(item.origin) + '</b></div>'
-      : '<div><span>Form dáng</span><b>' + esc(item.fit) + '</b></div>';
-    return (
-      '<div class="rail-focus-panel">' +
-      '<button class="rail-focus-close" type="button" data-rail-close aria-label="Đóng chi tiết">' +
-      '  <svg class="icon icon-sm"><use href="#i-close"></use></svg>' +
-      '</button>' +
-      '<div class="rail-focus-grid">' +
-      '  <article class="rail-detail" aria-label="' + esc(item.name) + '">' +
-      '    <div class="rail-detail-top"><span>Mã <b>' + esc(item.code) + '</b></span><b>' + money(item.price) + '</b></div>' +
-      '    <div class="rail-detail-brand">' + esc(item.brand) + '</div>' +
-      '    <h3>' + esc(item.name) + '</h3>' +
-      '    <p class="rail-detail-desc">' + esc(item.desc) + '</p>' +
-      '    <div class="rail-detail-specs">' +
-      '      <div><span>Chất liệu</span><b>' + esc(item.material) + '</b></div>' +
-      '      <div><span>Tình trạng</span><b>' + esc(item.condition) + '</b></div>' +
-      originRow +
-      '    </div>' +
-      '    <div class="rail-detail-sizes"><span>Kích thước</span><div>' + sizeChips + '</div></div>' +
-      (oldPrice ? '<div class="rail-detail-old">Giá gốc ' + oldPrice + '</div>' : '') +
-      '    <div class="rail-detail-actions">' + addButton +
-      '      <a class="btn outline" href="' + esc(item.href) + '">Xem chi tiết</a>' +
-      '    </div>' +
-      '    <div class="rail-detail-nav">' +
-      '      <button class="rail-step" type="button" data-rail-step="-1" aria-label="Món trước"><svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg></button>' +
-      '      <span><b>' + String(index + 1).padStart(2, '0') + '</b> / ' + String(homeRailItems.length).padStart(2, '0') + '</span>' +
-      '      <button class="rail-step" type="button" data-rail-step="1" aria-label="Món tiếp theo"><svg class="icon icon-sm"><use href="#i-arrow-right"></use></svg></button>' +
-      '    </div>' +
-      '  </article>' +
-      '  <div class="rail-detail-visual">' +
-      '    <span class="rail-focus-string" aria-hidden="true"></span>' +
-      '    <span class="rail-focus-hanger" aria-hidden="true">' + railHangerMarkup('large') + '</span>' +
-      '    <div class="rail-focus-photo"><img src="' + esc(item.img) + '" alt="' + esc(item.name) + '"></div>' +
-      '    <div class="rail-focus-caption"><span>Cửu Thiên tuyển chọn</span><b>' + esc(item.brand) + '</b></div>' +
-      '  </div>' +
-      '</div>' +
-      '</div>'
-    );
-  }
-
-  function openRackFocus(index) {
-    const focus = $('#rackFocus');
-    const stage = $('#rackStage');
-    if (!focus || !stage || !homeRailItems.length) return;
-    const total = homeRailItems.length;
-    homeRailIndex = ((Number(index) || 0) % total + total) % total;
-    focus.innerHTML = railDetailMarkup(homeRailItems[homeRailIndex], homeRailIndex);
-    focus.hidden = false;
-    stage.classList.add('is-focused');
-    focus.classList.remove('is-visible');
-    requestAnimationFrame(() => focus.classList.add('is-visible'));
-    if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
-      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function closeRackFocus() {
-    const focus = $('#rackFocus');
-    const stage = $('#rackStage');
-    if (!focus || focus.hidden) return;
-    focus.classList.remove('is-visible');
-    focus.hidden = true;
-    focus.innerHTML = '';
-    if (stage) stage.classList.remove('is-focused');
-    if (homeRailTrigger && document.contains(homeRailTrigger)) {
-      homeRailTrigger.focus({ preventScroll: true });
-    }
-  }
-
   function initRackScroll() {
     const scroll = $('#rackScroll');
     if (!scroll) return;
     const prev = $('[data-rack-prev]');
     const next = $('[data-rack-next]');
     const step = () => {
-      const item = $('.rail-item', scroll);
-      const track = $('.rail-track', scroll);
+      const item = $('.rack-item', scroll);
+      const track = $('.rack', scroll);
       const gap = track ? parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 14 : 14;
-      return (item ? item.getBoundingClientRect().width : 148) + gap;
+      return (item ? item.getBoundingClientRect().width : 170) + gap;
     };
     const update = () => {
       const max = Math.max(0, scroll.scrollWidth - scroll.clientWidth);
       if (prev) prev.disabled = scroll.scrollLeft <= 2;
       if (next) next.disabled = scroll.scrollLeft >= max - 2;
     };
-    if (scroll.dataset.railBound !== '1') {
-      scroll.dataset.railBound = '1';
+    if (scroll.dataset.rackBound !== '1') {
+      scroll.dataset.rackBound = '1';
       if (prev) prev.addEventListener('click', () => scroll.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
       if (next) next.addEventListener('click', () => scroll.scrollBy({ left: step() * 2, behavior: 'smooth' }));
       scroll.addEventListener('scroll', update, { passive: true });
@@ -2281,23 +2170,151 @@
     requestAnimationFrame(update);
   }
 
-  function railCatalogFill(excludeIds, limit) {
-    const picked = [];
-    const seen = new Set(excludeIds || []);
-    const take = (product) => {
-      if (!product || picked.length >= limit || seen.has(product.id)) return;
-      seen.add(product.id);
-      picked.push(product);
-    };
-    HOME_RACK_PICKS.forEach((id) => take(findProductById(id)));
-    if (picked.length < limit) {
-      catalogProducts()
-        .filter((product) => !seen.has(product.id))
-        .sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0))
-        .slice(0, limit - picked.length)
-        .forEach(take);
+  function bestSellerItems(uploads) {
+    const items = [];
+    (uploads || [])
+      .filter((upload) => upload.publishTarget !== 'floor' && !isProductHidden(upload.id))
+      .slice()
+      .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+      .forEach((upload) => {
+        items.push({
+          id: upload.id,
+          kind: 'upload',
+          name: upload.name,
+          brand: upload.brand || 'Cửu Thiên',
+          price: Number(upload.price) || 0,
+          size: upload.size,
+          color: upload.color,
+          material: upload.material,
+          dims: (upload.shoulder && upload.width && upload.length)
+            ? 'Vai ' + upload.shoulder + ' · Ngang ' + upload.width + ' · Dài ' + upload.length + ' cm'
+            : (upload.width && upload.length ? 'Ngang ' + upload.width + ' · Dài ' + upload.length + ' cm' : ''),
+          front: upload.photo,
+          back: null
+        });
+      });
+
+    const catalog = catalogProducts();
+    const top = catalog.slice().sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0)).slice(0, 8);
+    top.forEach((product) => {
+      items.push({
+        id: product.id,
+        kind: 'product',
+        name: product.name,
+        brand: product.brand,
+        price: Number(product.price) || 0,
+        originalPrice: Number(product.originalPrice) || 0,
+        size: (product.sizes && product.sizes[0]) || 'Freesize',
+        color: (product.colors && product.colors[0]) || '',
+        material: product.material,
+        dims: '',
+        front: product.img,
+        back: (product.gallery && product.gallery[1]) ? product.gallery[1] : null
+      });
+    });
+
+    const seen = new Set();
+    const out = [];
+    for (const item of items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      out.push(item);
+      if (out.length >= 12) break;
     }
-    return picked.map(railViewFromProduct);
+    return out;
+  }
+
+  function rackBestItem(item, index) {
+    const backAttr = item.back ? (' data-back="' + esc(item.back) + '"') : ' data-back=""';
+    const original = item.originalPrice && item.originalPrice > item.price
+      ? '<span class="rack-old">' + money(item.originalPrice) + '</span>' : '';
+    const meta = [item.size ? ('Size ' + item.size) : '', item.color, item.material].filter(Boolean).join(' · ');
+    return (
+      '<article class="rack-item rack-best" role="listitem" data-best-id="' + esc(item.id) + '" data-kind="' + esc(item.kind) + '" data-front="' + esc(item.front) + '"' + backAttr + '>' +
+      '<span class="rack-hook" aria-hidden="true"></span>' +
+      '<div class="rack-card">' +
+      '  <div class="rack-photo" data-flip>' +
+      '    <div class="flip-inner">' +
+      '      <div class="flip-face flip-front"><img loading="lazy" src="' + esc(item.front) + '" alt="' + esc(item.name) + '"></div>' +
+      '      <div class="flip-face flip-back"><img loading="lazy" src="' + esc(item.back || item.front) + '" alt="' + esc(item.name) + ' (mặt sau)"' + (item.back ? '' : ' style="transform:scaleX(-1);filter:brightness(0.92)"') + '></div>' +
+      '    </div>' +
+      '    <span class="rack-rank hot">' + String(index + 1).padStart(2, '0') + '</span>' +
+      '    <span class="rack-badge best">Bán chạy</span>' +
+      adminEditButton(item.id, 'rack-admin-edit') +
+      '  </div>' +
+      '  <div class="rack-brand">' + esc(item.brand) + '</div>' +
+      '  <button type="button" class="rack-name rack-open" data-open-best="' + esc(item.id) + '">' + esc(item.name) + '</button>' +
+      '  <div class="rack-meta">' + esc(meta) + '</div>' +
+      '  <div class="rack-price"><b>' + money(item.price) + '</b>' + original +
+      '    <button class="rack-buy" type="button" data-add-best="' + esc(item.id) + '" aria-label="Thêm ' + esc(item.name) + ' vào giỏ">' +
+      '      <svg class="icon icon-sm"><use href="#i-bag"></use></svg>' +
+      '    </button>' +
+      '  </div>' +
+      '</div>' +
+      '</article>'
+    );
+  }
+
+  function openBestSellerModal(id) {
+    const item = (window.__bestItems || []).find((entry) => entry.id === id);
+    if (!item) return;
+    const dims = item.dims ? '<p class="info-note">' + esc(item.dims) + '</p>' : '';
+    const original = item.originalPrice && item.originalPrice > item.price ? ('<span class="price-old">' + money(item.originalPrice) + '</span>') : '';
+    const html =
+      '<div class="best-view">' +
+      '  <div class="view360" id="bestView360">' +
+      '    <div class="view360-inner" id="bestViewInner">' +
+      '      <div class="view360-face view360-front"><img src="' + esc(item.front) + '" alt="' + esc(item.name) + ' (mặt trước)"></div>' +
+      '      <div class="view360-face view360-back"><img src="' + esc(item.back || item.front) + '" alt="' + esc(item.name) + ' (mặt sau)"' + (item.back ? '' : ' style="transform:scaleX(-1);filter:brightness(0.92)"') + '></div>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="best-view-actions">' +
+      '    <button type="button" class="btn sm" id="bestFlip">Lật mặt sau</button>' +
+      '    <button type="button" class="btn sm ghost" id="bestSpin">Xoay 360°</button>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="order-box">' +
+      '  <div class="rack-brand" style="margin-bottom:6px">' + esc(item.brand) + '</div>' +
+      '  <h3 style="margin:0 0 6px;font-family:Playfair Display,serif;font-size:20px">' + esc(item.name) + '</h3>' +
+      '  <div class="rack-meta" style="margin-bottom:8px">' + esc([item.size ? ('Size ' + item.size) : '', item.color, item.material].filter(Boolean).join(' · ')) + '</div>' +
+      dims +
+      '  <div class="rack-price" style="font-size:18px;margin:10px 0"><b>' + money(item.price) + '</b> ' + original + '</div>' +
+      '  <button type="button" class="btn block" id="bestAddCart">Thêm vào giỏ</button>' +
+      '</div>';
+    openInfo('Sản phẩm bán chạy', html, { wide: true });
+
+    const flipBtn = $('#bestFlip');
+    const spinBtn = $('#bestSpin');
+    const inner = $('#bestViewInner');
+    const view = $('#bestView360');
+    let flipped = false;
+    let spinning = false;
+    if (flipBtn) {
+      flipBtn.addEventListener('click', () => {
+        flipped = !flipped;
+        if (inner) inner.classList.toggle('flipped', flipped);
+        flipBtn.textContent = flipped ? 'Lật mặt trước' : 'Lật mặt sau';
+      });
+    }
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        spinning = !spinning;
+        if (view) view.classList.toggle('spinning', spinning);
+        spinBtn.textContent = spinning ? 'Dừng xoay' : 'Xoay 360°';
+      });
+    }
+    const addBtn = $('#bestAddCart');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const product = findProductById(item.id) || getUploadProduct(item.id);
+        if (!product) {
+          toast('Món này vừa được giữ hoặc đã bán – chọn món khác nhé.');
+          return;
+        }
+        addToCart(product.id, (product.sizes && product.sizes[0]) || 'Freesize', 1, { product });
+        closeInfo();
+      });
+    }
   }
 
   async function renderHomeRack() {
@@ -2307,37 +2324,24 @@
     const scroll = $('#rackScroll');
     const empty = $('#rackEmpty');
     const total = $('#rackTotal');
-    const RAIL_SIZE = 8;
     const uploads = await loadUploads(true);
-    const published = uploads
-      .filter((upload) => upload.publishTarget !== 'floor' && !isProductHidden(upload.id))
-      .slice()
-      .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
-      .slice(0, 12);
+    const list = bestSellerItems(uploads);
 
-    const uploadViews = published.map(railViewFromUpload);
-    const uploadIds = uploadViews.map((item) => item.id);
-    const fill = uploadViews.length
-      ? railCatalogFill(uploadIds, Math.max(0, RAIL_SIZE - uploadViews.length))
-      : railCatalogFill([], RAIL_SIZE);
-    homeRailItems = uploadViews.concat(fill);
-
-    const count = homeRailItems.length;
-    if (total) total.textContent = count;
-    if (!count) {
+    if (total) total.textContent = list.length;
+    if (!list.length) {
       rack.innerHTML = '';
-      homeRailItems = [];
+      window.__bestItems = [];
       if (scroll) scroll.hidden = true;
       if (empty) empty.hidden = false;
       if (stage) stage.classList.add('is-empty');
-      closeRackFocus();
       return;
     }
 
     if (scroll) scroll.hidden = false;
     if (empty) empty.hidden = true;
     if (stage) stage.classList.remove('is-empty');
-    rack.innerHTML = homeRailItems.map((item, index) => railItemMarkup(item, index)).join('');
+    rack.innerHTML = list.map((item, index) => rackBestItem(item, index)).join('');
+    window.__bestItems = list;
     initRackScroll();
   }
 
@@ -2910,6 +2914,7 @@
       (product.authenticated
         ? '<span class="badge auth"><svg class="icon"><use href="#i-shield"></use></svg> Đã xác thực</span>'
         : '<span class="badge condition">Hàng thường</span>') +
+      adminEditButton(product.id, 'pd-admin-edit') +
       '    </div>' +
       '    <div class="pd-price-box">' +
       '      <div class="pd-price"><span class="price">' + money(product.price) + '</span>' +
@@ -4244,6 +4249,497 @@
     renderPreview();
   }
 
+  /* ---------------- Storefront auth & inline admin ---------------- */
+  function accountFirstName(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : '';
+  }
+
+  function normalizePhone(value) {
+    let phone = String(value || '').replace(/[^\d+]/g, '');
+    if (phone.startsWith('+84')) phone = '0' + phone.slice(3);
+    if (phone.startsWith('84') && phone.length > 10) phone = '0' + phone.slice(2);
+    return phone;
+  }
+
+  function isValidPhone(phone) {
+    return /^0\d{9,10}$/.test(String(phone || ''));
+  }
+
+  function safeNextPath(value) {
+    const next = String(value || '').trim();
+    if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '';
+    return next;
+  }
+
+  function setAuthError(id, message) {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.textContent = message || '';
+    node.hidden = !message;
+  }
+
+  function updateAccountUI() {
+    const customer = getCustomer();
+    const label = adminSession.authenticated
+      ? 'Quản trị viên'
+      : customer.signedIn
+        ? (accountFirstName(customer.name) || 'Tài khoản')
+        : 'Đăng nhập';
+    $$('.account-text b').forEach((node) => { node.textContent = label; });
+    $$('.account').forEach((node) => {
+      node.setAttribute('aria-label', adminSession.authenticated
+        ? 'Tài khoản quản trị'
+        : customer.signedIn ? 'Tài khoản ' + customer.name : 'Đăng nhập');
+    });
+  }
+
+  function renderMemberBar() {
+    const title = $('#memberTitle');
+    const sub = $('#memberSub');
+    const actions = $('#memberActions');
+    if (!title || !sub || !actions) return;
+    const customer = getCustomer();
+
+    if (adminSession.authenticated) {
+      title.textContent = 'Quản trị viên: ' + (adminSession.user || 'admin');
+      sub.textContent = adminEditMode
+        ? 'Chế độ chỉnh sửa đang bật – bấm bút chì trên sản phẩm để sửa giá, ảnh hoặc xóa.'
+        : 'Đang xem cửa hàng như khách. Bật lại chỉnh sửa khi cần.';
+      actions.innerHTML =
+        '<a class="btn sm" href="dang-ban.html">Bảng điều khiển</a>' +
+        '<button class="btn ghost sm" type="button" data-admin-preview>' + (adminEditMode ? 'Xem như khách' : 'Bật chỉnh sửa') + '</button>' +
+        '<button class="btn ghost sm" type="button" data-admin-logout>Đăng xuất</button>';
+      return;
+    }
+
+    if (customer.signedIn) {
+      title.textContent = 'Xin chào, ' + (customer.name || 'bạn');
+      sub.textContent = (customer.phone ? customer.phone + ' · ' : '') + 'Xem đơn hàng và thông tin nhận hàng của bạn.';
+      actions.innerHTML =
+        '<button class="btn sm" type="button" data-account-open>Tài khoản &amp; đơn hàng</button>' +
+        '<button class="btn ghost sm" type="button" data-customer-logout>Đăng xuất</button>';
+      return;
+    }
+
+    title.textContent = 'Đăng nhập để theo dõi đơn hàng';
+    sub.textContent = 'Đăng nhập nhanh để điền sẵn thông tin giao hàng và xem đơn đã đặt.';
+    actions.innerHTML =
+      '<button class="btn sm" type="button" data-open-auth="customer">Khách hàng</button>' +
+      '<button class="btn ghost sm" type="button" data-open-auth="admin">Quản trị</button>';
+  }
+
+  function customerLogout() {
+    saveCustomer({ signedIn: false, signedInAt: 0 });
+    updateAccountUI();
+    renderMemberBar();
+    toast('Đã đăng xuất tài khoản khách hàng.');
+  }
+
+  function openAccountOrAuth() {
+    if (getCustomer().signedIn) openAccount();
+    else openAuthModal('customer');
+  }
+
+  function authModalHTML(role) {
+    const customer = getCustomer();
+    const admin = adminSession;
+    const adminPanel = admin.authenticated
+      ? '<div class="auth-admin-state">' +
+        '<span class="auth-badge">Đang đăng nhập</span>' +
+        '<b>' + esc(admin.user || 'admin') + '</b>' +
+        '<p class="auth-note">Bạn đang có quyền quản trị. Thanh chỉnh sửa đã bật trên cửa hàng.</p>' +
+        '<div class="info-actions">' +
+        '  <a class="btn sm" href="dang-ban.html">Bảng điều khiển</a>' +
+        '  <button class="btn ghost sm" type="button" data-admin-logout>Đăng xuất</button>' +
+        '</div>' +
+        '</div>'
+      : '<p class="auth-lead">Dành cho quản trị viên Cửu Thiên Shop.</p>' +
+        '<form id="adminAuthForm" class="auth-form" novalidate>' +
+        '  <div class="field"><label for="authAdminUser">Tên đăng nhập</label>' +
+        '    <input id="authAdminUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="Nhập tên đăng nhập" required></div>' +
+        '  <div class="field"><label for="authAdminPass">Mật khẩu</label>' +
+        '    <input id="authAdminPass" name="password" type="password" autocomplete="current-password" maxlength="200" placeholder="Nhập mật khẩu" required></div>' +
+        '  <p class="auth-error" id="adminAuthError" hidden></p>' +
+        '  <button class="btn block" type="submit" id="adminAuthSubmit">Đăng nhập quản trị</button>' +
+        '</form>' +
+        '<p class="auth-note">Phiên đăng nhập 12 giờ, cookie bảo mật HttpOnly.</p>';
+
+    return (
+      '<div class="auth-modal">' +
+      '  <div class="auth-tabs" role="tablist" aria-label="Chọn loại đăng nhập">' +
+      '    <button class="auth-tab ' + (role === 'admin' ? '' : 'active') + '" type="button" role="tab" aria-selected="' + (role === 'admin' ? 'false' : 'true') + '" data-auth-tab="customer">Khách hàng</button>' +
+      '    <button class="auth-tab ' + (role === 'admin' ? 'active' : '') + '" type="button" role="tab" aria-selected="' + (role === 'admin' ? 'true' : 'false') + '" data-auth-tab="admin">Quản trị</button>' +
+      '  </div>' +
+      '  <div class="auth-panel" data-auth-panel="customer"' + (role === 'admin' ? ' hidden' : '') + '>' +
+      '    <p class="auth-lead">Đăng nhập nhanh trên thiết bị này để xem đơn hàng và điền sẵn thông tin giao hàng.</p>' +
+      '    <form id="customerAuthForm" class="auth-form" novalidate>' +
+      '      <div class="field"><label for="authCustomerName">Họ tên <span class="req">*</span></label>' +
+      '        <input id="authCustomerName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Nguyễn Văn A" value="' + esc(customer.name) + '" required></div>' +
+      '      <div class="field"><label for="authCustomerPhone">Số điện thoại <span class="req">*</span></label>' +
+      '        <input id="authCustomerPhone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="09xx xxx xxx" value="' + esc(customer.phone) + '" required></div>' +
+      '      <p class="auth-error" id="customerAuthError" hidden></p>' +
+      '      <button class="btn block" type="submit" id="customerAuthSubmit">Đăng nhập khách hàng</button>' +
+      '    </form>' +
+      '    <p class="auth-note">Phiên khách hàng lưu trên trình duyệt này. Đơn hàng được gắn với thiết bị hiện tại.</p>' +
+      '  </div>' +
+      '  <div class="auth-panel" data-auth-panel="admin"' + (role === 'customer' ? ' hidden' : '') + '>' + adminPanel + '</div>' +
+      '</div>'
+    );
+  }
+
+  function openAuthModal(role) {
+    const tab = role === 'admin' ? 'admin' : 'customer';
+    openInfo('Đăng nhập Cửu Thiên', authModalHTML(tab));
+    bindAuthModal();
+    const first = document.getElementById(tab === 'admin' ? 'authAdminUser' : 'authCustomerName');
+    if (first) setTimeout(() => first.focus(), 80);
+  }
+
+  function bindAuthModal() {
+    $$('.auth-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const role = tab.dataset.authTab === 'admin' ? 'admin' : 'customer';
+        $$('.auth-tab').forEach((node) => {
+          const active = node === tab;
+          node.classList.toggle('active', active);
+          node.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        $$('[data-auth-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.authPanel !== role;
+        });
+        const first = document.getElementById(role === 'admin' ? 'authAdminUser' : 'authCustomerName');
+        if (first) first.focus();
+      });
+    });
+
+    const customerForm = $('#customerAuthForm');
+    if (customerForm) {
+      customerForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = String(($('#authCustomerName') || {}).value || '').trim();
+        const phone = normalizePhone(($('#authCustomerPhone') || {}).value || '');
+        if (name.length < 2) {
+          setAuthError('customerAuthError', 'Vui lòng nhập họ tên ít nhất 2 ký tự.');
+          return;
+        }
+        if (!isValidPhone(phone)) {
+          setAuthError('customerAuthError', 'Số điện thoại chưa hợp lệ. Nhập số Việt Nam, ví dụ 0912345678.');
+          return;
+        }
+        setAuthError('customerAuthError', '');
+        saveCustomer({ name, phone, signedIn: true, signedInAt: Date.now() });
+        closeInfo();
+        updateAccountUI();
+        renderMemberBar();
+        toast('Xin chào ' + name + '!');
+      });
+    }
+
+    const adminForm = $('#adminAuthForm');
+    if (adminForm) {
+      adminForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const username = String(($('#authAdminUser') || {}).value || '').trim();
+        const password = String(($('#authAdminPass') || {}).value || '');
+        if (!username || !password) {
+          setAuthError('adminAuthError', 'Nhập đầy đủ tên đăng nhập và mật khẩu.');
+          return;
+        }
+        const button = $('#adminAuthSubmit');
+        if (button) button.disabled = true;
+        setAuthError('adminAuthError', '');
+        try {
+          const response = await fetch('api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            setAuthError('adminAuthError', data.error || 'Đăng nhập quản trị không thành công.');
+            return;
+          }
+          adminSession = {
+            authenticated: true,
+            user: data.user || username,
+            expiresAt: Number(data.expiresAt) || 0,
+            checked: true
+          };
+          applyAdminUI();
+          closeInfo();
+          toast('Đăng nhập quản trị thành công.');
+          const next = safeNextPath(param('next'));
+          if (next) location.assign(next);
+        } catch (e) {
+          setAuthError('adminAuthError', 'Không kết nối được máy chủ. Kiểm tra server rồi thử lại.');
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+    }
+  }
+
+  async function loadAdminSession(force) {
+    if (!canUseUploadApi()) {
+      adminSession = { authenticated: false, user: null, expiresAt: 0, checked: true };
+      return adminSession;
+    }
+    if (adminSession.checked && !force) return adminSession;
+    try {
+      const response = await fetch('api/admin/session', { cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      adminSession = {
+        authenticated: !!(response.ok && data.authenticated),
+        user: data.user || null,
+        expiresAt: Number(data.expiresAt) || 0,
+        checked: true
+      };
+    } catch (e) {
+      adminSession = { authenticated: false, user: null, expiresAt: 0, checked: true };
+    }
+    return adminSession;
+  }
+
+  function injectAdminToolbar() {
+    let bar = $('.admin-toolbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'admin-toolbar';
+      bar.innerHTML =
+        '<span class="admin-toolbar-dot" aria-hidden="true"></span>' +
+        '<b>Chế độ quản trị</b>' +
+        '<span class="admin-toolbar-user">' + esc(adminSession.user || 'admin') + '</span>' +
+        '<div class="admin-toolbar-actions">' +
+        '  <a class="admin-toolbar-btn" href="dang-ban.html">Bảng điều khiển</a>' +
+        '  <button class="admin-toolbar-btn" type="button" data-admin-preview>' + (adminEditMode ? 'Xem như khách' : 'Bật chỉnh sửa') + '</button>' +
+        '  <button class="admin-toolbar-btn danger" type="button" data-admin-logout>Thoát</button>' +
+        '</div>';
+      document.body.appendChild(bar);
+    }
+    document.body.classList.add('has-admin-toolbar');
+    const preview = $('.admin-toolbar [data-admin-preview]');
+    if (preview) preview.textContent = adminEditMode ? 'Xem như khách' : 'Bật chỉnh sửa';
+  }
+
+  function removeAdminToolbar() {
+    const bar = $('.admin-toolbar');
+    if (bar) bar.remove();
+    document.body.classList.remove('has-admin-toolbar');
+  }
+
+  function applyAdminUI() {
+    const active = adminSession.authenticated && !isAdminPage();
+    document.body.classList.toggle('admin-mode', active);
+    document.body.classList.toggle('admin-edit', active && adminEditMode);
+    if (active) injectAdminToolbar();
+    else removeAdminToolbar();
+    updateAccountUI();
+    renderMemberBar();
+  }
+
+  function toggleAdminPreview() {
+    adminEditMode = !adminEditMode;
+    writeSessionFlag(ADMIN_EDIT_KEY, adminEditMode);
+    applyAdminUI();
+    toast(adminEditMode ? 'Đã bật chỉnh sửa trực tiếp.' : 'Đang xem cửa hàng như khách.');
+  }
+
+  async function adminLogout() {
+    try { await fetch('api/admin/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
+    adminSession = { authenticated: false, user: null, expiresAt: 0, checked: true };
+    applyAdminUI();
+    closeInfo();
+    toast('Đã đăng xuất quản trị.');
+    if (isAdminPage()) location.assign('index.html');
+  }
+
+  async function initStorefrontAuth() {
+    await loadAdminSession(true);
+    applyAdminUI();
+    handleAuthHash();
+  }
+
+  function handleAuthHash() {
+    if (location.hash === '#dang-nhap') openAuthModal('customer');
+    else if (location.hash === '#dang-nhap-admin') openAuthModal('admin');
+  }
+
+  function adminEditButton(id, extraClass) {
+    return (
+      '<button class="admin-edit-btn admin-only' + (extraClass ? ' ' + extraClass : '') + '" type="button" data-edit-product="' + esc(id) + '" aria-label="Sửa sản phẩm" title="Sửa sản phẩm">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4l10-10-4-4L4 16v4Z"></path><path d="m13.5 6.5 4 4"></path></svg>' +
+      '</button>'
+    );
+  }
+
+  async function catalogRequest(id, options) {
+    const response = await fetch(CATALOG_API + '/' + encodeURIComponent(id), options || {});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || 'Không lưu được thay đổi.');
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  function productForEditor(id) {
+    const product = findProductById(id);
+    if (product) return product;
+    const upload = (uploadsCache || getLocalUploads()).find((item) => item.id === id);
+    return upload ? uploadToProduct(upload) : null;
+  }
+
+  function openProductEditor(id) {
+    if (!adminSession.authenticated) {
+      openAuthModal('admin');
+      toast('Đăng nhập quản trị để sửa sản phẩm.');
+      return;
+    }
+    const product = productForEditor(id);
+    if (!product) {
+      toast('Không tìm thấy sản phẩm để sửa.');
+      return;
+    }
+
+    const html =
+      '<div class="product-editor" data-edit-id="' + esc(product.id) + '">' +
+      '  <div class="product-editor-preview"><img id="editPreview" src="' + esc(product.img) + '" alt="Ảnh xem trước"></div>' +
+      '  <div class="product-editor-fields">' +
+      '    <div class="field"><label for="editName">Tên sản phẩm <span class="req">*</span></label>' +
+      '      <input id="editName" type="text" maxlength="80" value="' + esc(product.name) + '"></div>' +
+      '    <div class="field"><label for="editPrice">Giá bán <span class="req">*</span></label>' +
+      '      <input id="editPrice" type="number" min="1000" max="999999999" step="1000" inputmode="numeric" value="' + (Number(product.price) || 0) + '"></div>' +
+      '    <div class="field"><label for="editPhoto">Ảnh mới</label>' +
+      '      <input id="editPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>' +
+      '    <p class="info-note">Ảnh JPG/PNG/WEBP, tối đa 8MB. Ảnh mới thay ảnh chính và gallery.</p>' +
+      '    <p class="auth-error" id="editError" hidden></p>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="info-actions product-editor-actions">' +
+      '  <button class="btn ghost sm" type="button" data-edit-cancel>Hủy</button>' +
+      '  <button class="btn sm" type="button" id="editSave">Lưu thay đổi</button>' +
+      '  <button class="btn danger sm" type="button" id="editDelete">Xóa sản phẩm</button>' +
+      '</div>';
+
+    openInfo('Sửa sản phẩm', html, { wide: true });
+    let pendingPhoto = '';
+    const fileInput = $('#editPhoto');
+    const preview = $('#editPreview');
+    const errorBox = $('#editError');
+
+    const setError = (message) => {
+      if (!errorBox) return;
+      errorBox.textContent = message || '';
+      errorBox.hidden = !message;
+    };
+
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+          setError('Chỉ hỗ trợ ảnh JPG, PNG hoặc WEBP.');
+          fileInput.value = '';
+          return;
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          setError('Ảnh quá lớn. Chọn ảnh nhỏ hơn 8MB.');
+          fileInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingPhoto = String(reader.result || '');
+          if (preview && pendingPhoto) preview.src = pendingPhoto;
+          setError('');
+        };
+        reader.onerror = () => setError('Không đọc được ảnh. Thử ảnh khác.');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const cancel = $('[data-edit-cancel]');
+    if (cancel) cancel.addEventListener('click', closeInfo);
+
+    const save = $('#editSave');
+    if (save) {
+      save.addEventListener('click', async () => {
+        const name = String(($('#editName') || {}).value || '').trim();
+        const price = Number(($('#editPrice') || {}).value || 0);
+        if (name.length < 3) {
+          setError('Tên sản phẩm cần ít nhất 3 ký tự.');
+          return;
+        }
+        if (!Number.isFinite(price) || price < 1000 || price > 999999999) {
+          setError('Giá bán phải từ 1.000 ₫ đến 999.999.999 ₫.');
+          return;
+        }
+        const payload = { name, price: Math.round(price) };
+        if (pendingPhoto) payload.photo = pendingPhoto;
+        save.disabled = true;
+        setError('');
+        try {
+          await catalogRequest(product.id, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          try { sessionStorage.setItem('ct_admin_notice', 'Đã lưu thay đổi cho “' + name + '”.'); } catch (e) { /* ignore */ }
+          location.reload();
+        } catch (error) {
+          if (error.status === 401) {
+            adminSession = { authenticated: false, user: null, expiresAt: 0, checked: true };
+            applyAdminUI();
+            closeInfo();
+            openAuthModal('admin');
+            toast('Phiên quản trị đã hết hạn, đăng nhập lại nhé.');
+            return;
+          }
+          setError(error.message || 'Không lưu được thay đổi.');
+        } finally {
+          save.disabled = false;
+        }
+      });
+    }
+
+    const remove = $('#editDelete');
+    if (remove) {
+      remove.addEventListener('click', async () => {
+        const ok = window.confirm('Xóa “' + product.name + '” khỏi cửa hàng?\n\nSản phẩm sẽ biến mất khỏi mọi trang. Đơn hàng cũ vẫn được giữ nguyên.');
+        if (!ok) return;
+        remove.disabled = true;
+        setError('');
+        try {
+          await catalogRequest(product.id, { method: 'DELETE' });
+          try { sessionStorage.setItem('ct_admin_notice', 'Đã xóa “' + product.name + '” khỏi cửa hàng.'); } catch (e) { /* ignore */ }
+          location.reload();
+        } catch (error) {
+          if (error.status === 401) {
+            adminSession = { authenticated: false, user: null, expiresAt: 0, checked: true };
+            applyAdminUI();
+            closeInfo();
+            openAuthModal('admin');
+            toast('Phiên quản trị đã hết hạn, đăng nhập lại nhé.');
+            return;
+          }
+          setError(error.message || 'Không xóa được sản phẩm.');
+          remove.disabled = false;
+        }
+      });
+    }
+  }
+
+  function showAdminNotice() {
+    try {
+      const notice = sessionStorage.getItem('ct_admin_notice');
+      if (!notice) return;
+      sessionStorage.removeItem('ct_admin_notice');
+      setTimeout(() => toast(notice), 350);
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---------------- Admin auth ---------------- */
   function isAdminPage() {
     return !!(document.body && document.body.dataset.adminPage === 'true');
@@ -4251,8 +4747,8 @@
 
   function goAdminLogin() {
     if (!isAdminPage()) return;
-    const next = encodeURIComponent(location.pathname.split('/').pop() || 'dang-ban.html');
-    location.replace('admin-dang-nhap.html?next=' + next);
+    const next = encodeURIComponent('/' + (location.pathname.split('/').pop() || 'dang-ban.html'));
+    location.replace('index.html?next=' + next + '#dang-nhap-admin');
   }
 
   async function verifyAdminSession() {
@@ -4391,20 +4887,82 @@
         toast('Đã gỡ món khỏi web.');
         return;
       }
-      const railOpen = event.target.closest('[data-rail-open]');
-      if (railOpen) {
-        homeRailTrigger = railOpen;
-        openRackFocus(Number(railOpen.dataset.railOpen) || 0);
+      const editProduct = event.target.closest('[data-edit-product]');
+      if (editProduct) {
+        event.preventDefault();
+        event.stopPropagation();
+        openProductEditor(editProduct.dataset.editProduct);
         return;
       }
-      const railClose = event.target.closest('[data-rail-close]');
-      if (railClose) {
-        closeRackFocus();
+      const openAuth = event.target.closest('[data-open-auth]');
+      if (openAuth) {
+        event.preventDefault();
+        openAuthModal(openAuth.dataset.openAuth === 'admin' ? 'admin' : 'customer');
         return;
       }
-      const railStep = event.target.closest('[data-rail-step]');
-      if (railStep) {
-        openRackFocus(homeRailIndex + (Number(railStep.dataset.railStep) || 1));
+      if (event.target.closest('[data-account-open]')) {
+        event.preventDefault();
+        openAccount();
+        return;
+      }
+      if (event.target.closest('[data-customer-logout]')) {
+        event.preventDefault();
+        customerLogout();
+        return;
+      }
+      if (event.target.closest('[data-admin-logout]')) {
+        event.preventDefault();
+        adminLogout();
+        return;
+      }
+      if (event.target.closest('[data-admin-preview]')) {
+        event.preventDefault();
+        toggleAdminPreview();
+        return;
+      }
+      const flipArea = event.target.closest('[data-flip]');
+      if (flipArea && !event.target.closest('button, a')) {
+        flipArea.classList.toggle('flipped');
+        return;
+      }
+      const openBest = event.target.closest('[data-open-best]');
+      if (openBest) {
+        event.preventDefault();
+        openBestSellerModal(openBest.dataset.openBest);
+        return;
+      }
+      const addBest = event.target.closest('[data-add-best]');
+      if (addBest) {
+        event.preventDefault();
+        const item = (window.__bestItems || []).find((entry) => entry.id === addBest.dataset.addBest);
+        if (!item) {
+          toast('Không tìm thấy món này – thử tải lại trang.');
+          return;
+        }
+        addToCart(item.id, item.size || 'Freesize', 1, {
+          product: {
+            id: item.id,
+            name: item.name,
+            brand: item.brand,
+            img: item.front,
+            price: item.price,
+            originalPrice: item.originalPrice || item.price,
+            discount: 0,
+            condition: 'Like new',
+            sizes: [item.size || 'Freesize'],
+            colors: item.color ? [item.color] : [],
+            material: item.material,
+            cats: [],
+            authenticated: true,
+            sold: 0,
+            rating: 5,
+            reviews: 0,
+            desc: '',
+            isNew: false,
+            gallery: [item.front, item.back || item.front]
+          }
+        });
+        toast('Đã thêm “' + item.name + '” vào giỏ.');
         return;
       }
       const addCatalog = event.target.closest('[data-add-catalog]');
@@ -4451,16 +5009,8 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        closeRackFocus();
         closeInfo();
         closeCart();
-      }
-      const focus = $('#rackFocus');
-      if (focus && !focus.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        event.preventDefault();
-        openRackFocus(homeRailIndex + (event.key === 'ArrowLeft' ? -1 : 1));
       }
     });
 
@@ -4604,37 +5154,9 @@
     }, { passive: true });
   }
 
-  /* ---------------- Admin corner entry ---------------- */
-  function injectAdminCorner() {
-    if (isAdminPage() || document.querySelector('.admin-corner')) return;
-    const link = document.createElement('a');
-    link.className = 'admin-corner';
-    link.href = 'admin-dang-nhap.html';
-    link.setAttribute('aria-label', 'Khu vực quản trị');
-    link.title = 'Khu vực quản trị';
-    link.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<rect x="4.5" y="10.5" width="15" height="10" rx="2.4"></rect>' +
-      '<path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path>' +
-      '<circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"></circle>' +
-      '</svg>';
-    document.body.appendChild(link);
-    fetch('api/admin/session', { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (!data || !data.authenticated) return;
-        link.href = 'dang-ban.html';
-        link.classList.add('is-authed');
-        link.setAttribute('aria-label', 'Mở khu vực quản trị');
-        link.title = 'Mở khu vực quản trị';
-      })
-      .catch(() => {});
-  }
-
   /* ---------------- Init ---------------- */
   document.addEventListener('DOMContentLoaded', () => {
     injectDrawer();
-    injectAdminCorner();
     bindGlobalEvents();
     updateCartBadge();
     renderCart();
@@ -4647,6 +5169,8 @@
     initBulkUpload();
     initAdminOrders();
     initGarmentMotion();
+    initStorefrontAuth();
+    showAdminNotice();
     if (location.hash === '#cart') openCart();
   });
 })();
